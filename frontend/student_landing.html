@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AcadX - Student Landing Page</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=container-queries"></script>
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#137fec",
+              "background-light": "#f6f7f8",
+              "background-dark": "#101922",
+            },
+            fontFamily: {
+              "display": ["Space Grotesk"]
+            },
+            borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings:
+        'FILL' 1,
+        'wght' 400,
+        'GRAD' 0,
+        'opsz' 24
+      }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-gray-800 dark:text-gray-200">
+<div class="flex flex-col min-h-screen">
+<header class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-sm border-b border-gray-200 dark:border-gray-800">
+<nav class="container mx-auto px-6 py-4 flex items-center justify-between">
+<a class="flex items-center gap-3" href="#">
+<svg class="h-8 w-8 text-primary" fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M44 11.2727C44 14.0109 39.8386 16.3957 33.69 17.6364C39.8386 18.877 44 21.2618 44 24C44 26.7382 39.8386 29.123 33.69 30.3636C39.8386 31.6043 44 33.9891 44 36.7273C44 40.7439 35.0457 44 24 44C12.9543 44 4 40.7439 4 36.7273C4 33.9891 8.16144 31.6043 14.31 30.3636C8.16144 29.123 4 26.7382 4 24C4 21.2618 8.16144 18.877 14.31 17.6364C8.16144 16.3957 4 14.0109 4 11.2727C4 7.25611 12.9543 4 24 4C35.0457 4 44 7.25611 44 11.2727Z" fill="currentColor"></path>
+</svg>
+<h2 class="text-xl font-bold text-gray-900 dark:text-white">AcadX</h2>
+</a>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary transition-colors" href="#">Home</a>
+<a class="text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary transition-colors" href="#">Internships</a>
+<a class="text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary transition-colors" href="#">Connections</a>
+<a class="text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary transition-colors" href="#">Resources</a>
+</div>
+<div class="flex items-center gap-4">
+<a class="px-5 py-2.5 rounded-lg text-sm font-semibold bg-primary/20 dark:bg-primary/20 hover:bg-primary/30 dark:hover:bg-primary/30 text-primary" href="#">Log In</a>
+<a class="px-5 py-2.5 rounded-lg text-sm font-semibold bg-primary text-white hover:opacity-90 transition-opacity" href="#">Get Started</a>
+</div>
+</nav>
+</header>
+<main class="flex-grow">
+<section class="relative py-20 md:py-32">
+<div class="absolute inset-0 bg-cover bg-center" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCf88Za_LLcCqNCNgVT4uYerGfXwVvesjbB1wKUeImf1jGju5I-tm5Tl4FLY-VvbrUeHmdq4GA7-NvE0nRz4kpJGSjDjqiKl_96LllkXPhDBrdX2v_OCnIMGMeFpAodMMIP-NOGpT7u77O_ihB2lFjhGu4l288JmKjXrHrj9PzsCmb44_KvUfgg2Vj2wY2A9xM2SJ5Tx8oDUuF6jioxj8F_6IZetAVevN6FyHao4LSbMSF1UI_YXtn80eDnHEyrLILrR4xCMtDaHvQ");'></div>
+<div class="absolute inset-0 bg-background-light/50 dark:bg-background-dark/80 backdrop-blur-sm"></div>
+<div class="container mx-auto px-6 relative text-center">
+<div class="max-w-3xl mx-auto flex flex-col items-center gap-6">
+<h1 class="text-4xl md:text-6xl font-bold text-gray-900 dark:text-white leading-tight">
+                Unlock Your Potential with AcadX Internships
+              </h1>
+<p class="text-lg md:text-xl text-gray-700 dark:text-gray-300">
+                Connect with top companies and faculty to gain real-world experience and advance your career.
+              </p>
+<div class="flex flex-wrap gap-4 justify-center mt-4">
+<a class="px-8 py-4 rounded-lg text-lg font-bold bg-primary text-white hover:opacity-90 transition-opacity shadow-lg" href="#">Get Started</a>
+<a class="px-8 py-4 rounded-lg text-lg font-bold bg-gray-200/80 dark:bg-gray-800/80 text-gray-800 dark:text-gray-200 hover:bg-gray-300/80 dark:hover:bg-gray-700/80 transition-colors shadow-lg" href="#">Log In</a>
+</div>
+</div>
+</div>
+</section>
+<section class="py-20 md:py-24 bg-background-light dark:bg-background-dark">
+<div class="container mx-auto px-6">
+<div class="max-w-4xl mx-auto text-center mb-16">
+<h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white">Why Choose AcadX?</h2>
+<p class="mt-4 text-lg text-gray-600 dark:text-gray-400">
+                AcadX provides students with unparalleled access to internships and networking opportunities.
+              </p>
+</div>
+<div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+<div class="bg-white dark:bg-gray-900/50 p-6 rounded-xl border border-gray-200 dark:border-gray-800 flex flex-col items-start text-left gap-4 transition-all hover:shadow-xl hover:-translate-y-1">
+<div class="bg-primary/10 p-3 rounded-lg">
+<span class="material-symbols-outlined text-primary text-3xl">work</span>
+</div>
+<h3 class="text-xl font-bold text-gray-900 dark:text-white">Exclusive Internships</h3>
+<p class="text-gray-600 dark:text-gray-400">Access a wide range of internships from leading companies, tailored to your field of study.</p>
+</div>
+<div class="bg-white dark:bg-gray-900/50 p-6 rounded-xl border border-gray-200 dark:border-gray-800 flex flex-col items-start text-left gap-4 transition-all hover:shadow-xl hover:-translate-y-1">
+<div class="bg-primary/10 p-3 rounded-lg">
+<span class="material-symbols-outlined text-primary text-3xl">groups</span>
+</div>
+<h3 class="text-xl font-bold text-gray-900 dark:text-white">Faculty Connections</h3>
+<p class="text-gray-600 dark:text-gray-400">Connect with experienced faculty for mentorship and guidance in your academic journey.</p>
+</div>
+<div class="bg-white dark:bg-gray-900/50 p-6 rounded-xl border border-gray-200 dark:border-gray-800 flex flex-col items-start text-left gap-4 transition-all hover:shadow-xl hover:-translate-y-1">
+<div class="bg-primary/10 p-3 rounded-lg">
+<span class="material-symbols-outlined text-primary text-3xl">lan</span>
+</div>
+<h3 class="text-xl font-bold text-gray-900 dark:text-white">Industry Networking</h3>
+<p class="text-gray-600 dark:text-gray-400">Build your professional network by connecting with industry professionals and alumni.</p>
+</div>
+<div class="bg-white dark:bg-gray-900/50 p-6 rounded-xl border border-gray-200 dark:border-gray-800 flex flex-col items-start text-left gap-4 transition-all hover:shadow-xl hover:-translate-y-1">
+<div class="bg-primary/10 p-3 rounded-lg">
+<span class="material-symbols-outlined text-primary text-3xl">school</span>
+</div>
+<h3 class="text-xl font-bold text-gray-900 dark:text-white">Career Development</h3>
+<p class="text-gray-600 dark:text-gray-400">Enhance your skills and prepare for your future career with our comprehensive resources.</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="bg-gray-100 dark:bg-gray-900/50 border-t border-gray-200 dark:border-gray-800">
+<div class="container mx-auto px-6 py-8">
+<div class="flex flex-col md:flex-row justify-between items-center text-center md:text-left gap-6">
+<p class="text-gray-500 dark:text-gray-400">© 2024 AcadX. All rights reserved.</p>
+<div class="flex flex-wrap justify-center gap-6">
+<a class="text-gray-500 dark:text-gray-400 hover:text-primary dark:hover:text-primary transition-colors" href="#">About</a>
+<a class="text-gray-500 dark:text-gray-400 hover:text-primary dark:hover:text-primary transition-colors" href="#">Contact</a>
+<a class="text-gray-500 dark:text-gray-400 hover:text-primary dark:hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="text-gray-500 dark:text-gray-400 hover:text-primary dark:hover:text-primary transition-colors" href="#">Terms of Service</a>
+</div>
+</div>
+</div>
+</footer>
+</div>
+
+</body></html>
