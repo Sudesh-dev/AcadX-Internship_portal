@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Industry Portal - AcadX</title>
+	<link crossorigin="" href="https://fonts.gstatic.com/" rel="preconnect" />
+	<link as="style" href="https://fonts.googleapis.com/css2?display=swap&amp;family=Space+Grotesk:wght@400;500;700" onload="this.rel='stylesheet'" rel="stylesheet" />
+	<script src="https://cdn.tailwindcss.com?plugins=container-queries"></script>
+	<script>
+		tailwind.config = {
+			darkMode: "class",
+			theme: {
+				extend: {
+					colors: {
+						'acadx-dark-blue': '#1a1b26',
+						'acadx-purple': '#6c5cf6',
+						'acadx-light-purple': '#a29bfe',
+						'card-background': '#2d2e3b',
+						'card-border': '#4a4b5d',
+						"primary": "#6c5cf6",
+						"background-light": "#f6f7f8",
+						"background-dark": "#1a1b26",
+					},
+					fontFamily: {
+						"display": ["Space Grotesk", "sans-serif"]
+					}
+				}
+			}
+		}
+	</script>
+	<style>
+		.gradient-text { background: linear-gradient(-45deg, #6c5cf6, #a29bfe, #c084fc, #6c5cf6); background-size: 400% 400%; -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; animation: gradientShift 3s ease infinite; }
+		@keyframes gradientShift { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+		.theme-toggle { position: fixed; top: 20px; right: 20px; z-index: 1000; width: 48px; height: 48px; border-radius: 9999px; background: rgba(108,92,246,.12); border: 1px solid rgba(108,92,246,.25); backdrop-filter: blur(10px); display:flex; align-items:center; justify-content:center; }
+	</style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-zinc-900 dark:text-zinc-100">
+	<!-- Theme Toggle -->
+	<button id="theme-toggle" class="theme-toggle">
+		<svg id="sun-icon" class="w-5 h-5 text-zinc-100 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+		<svg id="moon-icon" class="w-5 h-5 text-zinc-100" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+	</button>
+
+	<header class="border-b border-zinc-200/50 dark:border-zinc-800/50">
+		<div class="container mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
+			<div class="flex items-center gap-3">
+				<div class="w-9 h-9 rounded-xl bg-primary/20 flex items-center justify-center">
+					<svg class="w-5 h-5 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14l9-5-9-5-9 5 9 5z"></path><path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-5.998 12.078 12.078 0 01.665-6.479L12 14z"></path></svg>
+				</div>
+				<h1 class="text-xl font-bold"><span class="gradient-text">AcadX</span> • Industry Portal</h1>
+			</div>
+			<nav class="flex items-center gap-2">
+				<a href="../student_dashboard.html" class="text-sm text-zinc-600 dark:text-zinc-400 hover:text-primary">← Back to Dashboard</a>
+			</nav>
+		</div>
+	</header>
+
+	<main class="container mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+		<!-- Tabs -->
+		<div class="flex flex-wrap gap-2">
+			<button data-tab="profile" class="tab-btn px-4 py-2 rounded-lg bg-primary text-white text-sm">4.1 Company Profile</button>
+			<button data-tab="posting" class="tab-btn px-4 py-2 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-sm">4.1 Job Posting</button>
+			<button data-tab="faculty" class="tab-btn px-4 py-2 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-sm">4.2 Faculty Interaction</button>
+		</div>
+
+		<!-- 4.1 Company Profile -->
+		<section id="tab-profile" class="space-y-6">
+			<div class="bg-card-background border border-card-border rounded-xl p-6">
+				<h2 class="text-xl font-bold mb-4">Company Profile</h2>
+				<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+					<!-- Profile Form -->
+					<div class="space-y-4">
+						<div>
+							<label class="block text-sm font-medium mb-2">Company Name</label>
+							<input id="company-name" class="w-full px-3 py-2 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900" placeholder="Enter company name" />
+						</div>
+						<div>
+							<label class="block text-sm font-medium mb-2">Industry</label>
+							<select id="company-industry" class="w-full px-3 py-2 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900">
+								<option value="">Select Industry</option>
+								<option value="technology">Technology</option>
+								<option value="finance">Finance</option>
+								<option value="healthcare">Healthcare</option>
+								<option value="education">Education</option>
+								<option value="manufacturing">Manufacturing</option>
+								<option value="retail">Retail</option>
+								<option value="consulting">Consulting</option>
+								<option value="startup">Startup</option>
+							</select>
+						</div>
+						<div>
+							<label class="block text-sm font-medium mb-2">Company Size</label>
+							<select id="company-size" class="w-full px-3 py-2 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900">
+								<option value="">Select Size</option>
+								<option value="1-10">1-10 employees</option>
+								<option value="11-50">11-50 employees</option>
+								<option value="51-200">51-200 employees</option>
+								<option value="201-500">201-500 employees</option>
+								<option value="500+">500+ employees</option>
+							</select>
+						</div>
+						<div>
+							<label class="block text-sm font-medium mb-2">Website</label>
+							<input id="company-website" class="w-full px-3 py-2 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900" placeholder="https://company.com" />
+						</div>
+						<div>
+							<label class="block text-sm font-medium mb-2">Location</label>
+							<input id="company-location" class="w-full px-3 py-2 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900" placeholder="City, State, Country" />
+						</div>
+						<div>
+							<label class="block text-sm font-medium mb-2">Company Description</label>
+							<textarea id="company-description" rows="4" class="w-full px-3 py-2 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900" placeholder="Describe your company, mission, and values..."></textarea>
+						</div>
+						<div>
+							<label class="block text-sm font-medium mb-2">Contact Person</label>
+							<input id="contact-person" class="w-full px-3 py-2 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900" placeholder="HR Manager Name" />
+						</div>
+						<div>
+							<label class="block text-sm font-medium mb-2">Contact Email</label>
+							<input id="contact-email" type="email" class="w-full px-3 py-2 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900" placeholder="hr@company.com" />
+						</div>
+						<button id="save-profile" class="w-full px-4 py-2 rounded-lg bg-primary text-white">Save Company Profile</button>
+					</div>
+
+					<!-- Profile Preview -->
+					<div class="bg-zinc-50 dark:bg-zinc-800 rounded-lg p-4">
+						<h3 class="font-semibold mb-3">Profile Preview</h3>
+						<div id="profile-preview" class="space-y-3 text-sm">
+							<div class="text-zinc-500">Fill the form to see preview</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- 4.1 Job Posting -->
+		<section id="tab-posting" class="space-y-6 hidden">
+			<div class="bg-card-background border border-card-border rounded-xl p-6">
+				<h2 class="text-xl font-bold mb-4">Post New Job/Internship</h2>
+				<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+					<!-- Job Form -->
+					<div class="space-y-4">
+						<div>
+							<label class="block text-sm font-medium mb-2">Job Title</label>
+							<input id="job-title" class="w-full px-3 py-2 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900" placeholder="e.g. Frontend Developer Intern" />
+						</div>
+						<div>
+							<label class="block text-sm font-medium mb-2">Job Type</label>
+							<select id="job-type" class="w-full px-3 py-2 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900">
+								<option value="">Select Type</option>
+								<option value="internship">Internship</option>
+								<option value="full-time">Full-time</option>
+								<option value="part-time">Part-time</option>
+								<option value="contract">Contract</option>
+							</select>
+						</div>
+						<div>
+							<label class="block text-sm font-medium mb-2">Duration</label>
+							<input id="job-duration" class="w-full px-3 py-2 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900" placeholder="e.g. 3 months, 6 months" />
+						</div>
+						<div>
+							<label class="block text-sm font-medium mb-2">Location</label>
+							<input id="job-location" class="w-full px-3 py-2 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900" placeholder="Remote, On-site, or Hybrid" />
+						</div>
+						<div>
+							<label class="block text-sm font-medium mb-2">Stipend/Salary</label>
+							<input id="job-salary" class="w-full px-3 py-2 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900" placeholder="e.g. $15-20/hour, $3000/month" />
+						</div>
+						<div>
+							<label class="block text-sm font-medium mb-2">Required Skills</label>
+							<input id="job-skills" class="w-full px-3 py-2 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900" placeholder="JavaScript, React, Python (comma separated)" />
+						</div>
+						<div>
+							<label class="block text-sm font-medium mb-2">Qualifications</label>
+							<textarea id="job-qualifications" rows="3" class="w-full px-3 py-2 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900" placeholder="Educational requirements, experience level..."></textarea>
+						</div>
+						<div>
+							<label class="block text-sm font-medium mb-2">Job Description</label>
+							<textarea id="job-description" rows="4" class="w-full px-3 py-2 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900" placeholder="Detailed description of responsibilities and tasks..."></textarea>
+						</div>
+						<div>
+							<label class="block text-sm font-medium mb-2">Application Instructions</label>
+							<textarea id="job-instructions" rows="3" class="w-full px-3 py-2 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900" placeholder="How should students apply? Email, portal, documents needed..."></textarea>
+						</div>
+						<div>
+							<label class="block text-sm font-medium mb-2">Application Deadline</label>
+							<input id="job-deadline" type="date" class="w-full px-3 py-2 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900" />
+						</div>
+						<button id="post-job" class="w-full px-4 py-2 rounded-lg bg-primary text-white">Post Job Opening</button>
+					</div>
+
+					<!-- Posted Jobs List -->
+					<div class="bg-zinc-50 dark:bg-zinc-800 rounded-lg p-4">
+						<h3 class="font-semibold mb-3">Your Posted Jobs</h3>
+						<div id="posted-jobs" class="space-y-3">
+							<div class="text-zinc-500 text-sm">No jobs posted yet</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- 4.2 Faculty Interaction -->
+		<section id="tab-faculty" class="space-y-6 hidden">
+			<div class="bg-card-background border border-card-border rounded-xl p-6">
+				<h2 class="text-xl font-bold mb-4">Faculty Interaction</h2>
+				<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+					<!-- Faculty Directory -->
+					<div class="space-y-4">
+						<h3 class="font-semibold">Faculty Directory</h3>
+						<div class="space-y-3">
+							<div class="p-3 rounded-lg border border-zinc-200 dark:border-zinc-700">
+								<div class="flex items-center justify-between">
+									<div>
+										<div class="font-medium">Dr. Sarah Smith</div>
+										<div class="text-sm text-zinc-600 dark:text-zinc-400">Computer Science</div>
+										<div class="text-xs text-zinc-500">Web Development, Software Engineering</div>
+									</div>
+									<button class="px-3 py-1 text-xs rounded-lg bg-primary text-white">Contact</button>
+								</div>
+							</div>
+							<div class="p-3 rounded-lg border border-zinc-200 dark:border-zinc-700">
+								<div class="flex items-center justify-between">
+									<div>
+										<div class="font-medium">Prof. Michael Chen</div>
+										<div class="text-sm text-zinc-600 dark:text-zinc-400">Data Science</div>
+										<div class="text-xs text-zinc-500">Machine Learning, AI, Statistics</div>
+									</div>
+									<button class="px-3 py-1 text-xs rounded-lg bg-primary text-white">Contact</button>
+								</div>
+							</div>
+							<div class="p-3 rounded-lg border border-zinc-200 dark:border-zinc-700">
+								<div class="flex items-center justify-between">
+									<div>
+										<div class="font-medium">Dr. Emily Johnson</div>
+										<div class="text-sm text-zinc-600 dark:text-zinc-400">Business Administration</div>
+										<div class="text-xs text-zinc-500">Entrepreneurship, Management</div>
+									</div>
+									<button class="px-3 py-1 text-xs rounded-lg bg-primary text-white">Contact</button>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<!-- Collaboration Tools -->
+					<div class="space-y-4">
+						<h3 class="font-semibold">Collaboration Tools</h3>
+						<div class="space-y-3">
+							<div class="p-4 rounded-lg border border-zinc-200 dark:border-zinc-700">
+								<h4 class="font-medium mb-2">Curriculum Development</h4>
+								<p class="text-sm text-zinc-600 dark:text-zinc-400 mb-3">Collaborate with faculty to align curriculum with industry needs</p>
+								<button class="px-3 py-1 text-xs rounded-lg bg-green-100 dark:bg-green-900/30 text-green-600">Start Discussion</button>
+							</div>
+							<div class="p-4 rounded-lg border border-zinc-200 dark:border-zinc-700">
+								<h4 class="font-medium mb-2">Talent Recruitment</h4>
+								<p class="text-sm text-zinc-600 dark:text-zinc-400 mb-3">Identify and recruit top students for your opportunities</p>
+								<button class="px-3 py-1 text-xs rounded-lg bg-blue-100 dark:bg-blue-900/30 text-blue-600">Browse Students</button>
+							</div>
+							<div class="p-4 rounded-lg border border-zinc-200 dark:border-zinc-700">
+								<h4 class="font-medium mb-2">Industry Insights</h4>
+								<p class="text-sm text-zinc-600 dark:text-zinc-400 mb-3">Share industry trends and requirements with faculty</p>
+								<button class="px-3 py-1 text-xs rounded-lg bg-purple-100 dark:bg-purple-900/30 text-purple-600">Share Insights</button>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<script>
+		// Theme toggle
+		const themeToggle = document.getElementById('theme-toggle');
+		const sunIcon = document.getElementById('sun-icon');
+		const moonIcon = document.getElementById('moon-icon');
+		const html = document.documentElement;
+		const currentTheme = localStorage.getItem('theme') || 'dark';
+		function setTheme(theme){ if(theme==='light'){ html.classList.remove('dark'); html.classList.add('light'); sunIcon.classList.remove('hidden'); moonIcon.classList.add('hidden'); } else { html.classList.remove('light'); html.classList.add('dark'); sunIcon.classList.add('hidden'); moonIcon.classList.remove('hidden'); } localStorage.setItem('theme', theme); }
+		setTheme(currentTheme);
+		themeToggle.addEventListener('click',()=>{ setTheme(html.classList.contains('dark')?'light':'dark'); });
+
+		// Tabs
+		document.querySelectorAll('.tab-btn').forEach(btn=>{
+			btn.addEventListener('click',()=>{
+				document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('bg-primary','text-white'));
+				document.querySelectorAll('.tab-btn').forEach(b=>b.classList.add('bg-zinc-100','dark:bg-zinc-800'));
+				btn.classList.remove('bg-zinc-100','dark:bg-zinc-800');
+				btn.classList.add('bg-primary','text-white');
+				const tab = btn.dataset.tab;
+				document.getElementById('tab-profile').classList.toggle('hidden', tab!=='profile');
+				document.getElementById('tab-posting').classList.toggle('hidden', tab!=='posting');
+				document.getElementById('tab-faculty').classList.toggle('hidden', tab!=='faculty');
+			});
+		});
+
+		// Company Profile
+		function updateProfilePreview(){
+			const name = document.getElementById('company-name').value;
+			const industry = document.getElementById('company-industry').value;
+			const size = document.getElementById('company-size').value;
+			const website = document.getElementById('company-website').value;
+			const location = document.getElementById('company-location').value;
+			const description = document.getElementById('company-description').value;
+			const contact = document.getElementById('contact-person').value;
+			const email = document.getElementById('contact-email').value;
+
+			const preview = document.getElementById('profile-preview');
+			if(!name) {
+				preview.innerHTML = '<div class="text-zinc-500">Fill the form to see preview</div>';
+				return;
+			}
+
+			preview.innerHTML = `
+				<div class="space-y-2">
+					<div class="font-semibold text-lg">${name}</div>
+					${industry ? `<div class="text-sm text-zinc-600 dark:text-zinc-400">${industry.charAt(0).toUpperCase() + industry.slice(1)}</div>` : ''}
+					${size ? `<div class="text-sm text-zinc-600 dark:text-zinc-400">${size} employees</div>` : ''}
+					${website ? `<div class="text-sm text-zinc-600 dark:text-zinc-400">${website}</div>` : ''}
+					${location ? `<div class="text-sm text-zinc-600 dark:text-zinc-400">${location}</div>` : ''}
+					${description ? `<div class="text-sm mt-2">${description}</div>` : ''}
+					${contact ? `<div class="text-sm text-zinc-600 dark:text-zinc-400 mt-2">Contact: ${contact} (${email})</div>` : ''}
+				</div>
+			`;
+		}
+
+		// Bind profile form events
+		['company-name', 'company-industry', 'company-size', 'company-website', 'company-location', 'company-description', 'contact-person', 'contact-email'].forEach(id => {
+			document.getElementById(id).addEventListener('input', updateProfilePreview);
+		});
+
+		document.getElementById('save-profile').addEventListener('click', () => {
+			const profile = {
+				name: document.getElementById('company-name').value,
+				industry: document.getElementById('company-industry').value,
+				size: document.getElementById('company-size').value,
+				website: document.getElementById('company-website').value,
+				location: document.getElementById('company-location').value,
+				description: document.getElementById('company-description').value,
+				contact: document.getElementById('contact-person').value,
+				email: document.getElementById('contact-email').value
+			};
+			localStorage.setItem('companyProfile', JSON.stringify(profile));
+			alert('Company profile saved successfully!');
+		});
+
+		// Job Posting
+		let postedJobs = JSON.parse(localStorage.getItem('postedJobs') || '[]');
+
+		function renderPostedJobs(){
+			const container = document.getElementById('posted-jobs');
+			if(postedJobs.length === 0) {
+				container.innerHTML = '<div class="text-zinc-500 text-sm">No jobs posted yet</div>';
+				return;
+			}
+			container.innerHTML = postedJobs.map((job, index) => `
+				<div class="p-3 rounded-lg border border-zinc-200 dark:border-zinc-700">
+					<div class="font-medium">${job.title}</div>
+					<div class="text-sm text-zinc-600 dark:text-zinc-400">${job.type} • ${job.location}</div>
+					<div class="text-xs text-zinc-500 mt-1">Posted: ${new Date(job.postedDate).toLocaleDateString()}</div>
+					<div class="flex gap-2 mt-2">
+						<button class="px-2 py-1 text-xs rounded bg-zinc-100 dark:bg-zinc-800">Edit</button>
+						<button class="px-2 py-1 text-xs rounded bg-red-100 dark:bg-red-900/30 text-red-600" onclick="deleteJob(${index})">Delete</button>
+					</div>
+				</div>
+			`).join('');
+		}
+
+		document.getElementById('post-job').addEventListener('click', () => {
+			const job = {
+				title: document.getElementById('job-title').value,
+				type: document.getElementById('job-type').value,
+				duration: document.getElementById('job-duration').value,
+				location: document.getElementById('job-location').value,
+				salary: document.getElementById('job-salary').value,
+				skills: document.getElementById('job-skills').value,
+				qualifications: document.getElementById('job-qualifications').value,
+				description: document.getElementById('job-description').value,
+				instructions: document.getElementById('job-instructions').value,
+				deadline: document.getElementById('job-deadline').value,
+				postedDate: new Date().toISOString()
+			};
+
+			if(!job.title || !job.type) {
+				alert('Please fill in job title and type');
+				return;
+			}
+
+			postedJobs.push(job);
+			localStorage.setItem('postedJobs', JSON.stringify(postedJobs));
+			renderPostedJobs();
+			
+			// Clear form
+			document.querySelectorAll('#tab-posting input, #tab-posting textarea, #tab-posting select').forEach(el => el.value = '');
+			alert('Job posted successfully!');
+		});
+
+		function deleteJob(index) {
+			if(confirm('Are you sure you want to delete this job?')) {
+				postedJobs.splice(index, 1);
+				localStorage.setItem('postedJobs', JSON.stringify(postedJobs));
+				renderPostedJobs();
+			}
+		}
+
+		// Faculty interaction buttons
+		document.querySelectorAll('[data-tab="faculty"] button').forEach(btn => {
+			btn.addEventListener('click', () => {
+				const action = btn.textContent.trim();
+				if(action === 'Contact') {
+					alert('Contact functionality: This would open a messaging interface to communicate with faculty members.');
+				} else if(action === 'Start Discussion') {
+					alert('Curriculum Development: This would open a discussion forum for collaborating on curriculum updates.');
+				} else if(action === 'Browse Students') {
+					alert('Talent Recruitment: This would show a filtered list of students matching your requirements.');
+				} else if(action === 'Share Insights') {
+					alert('Industry Insights: This would open a form to share industry trends and requirements with faculty.');
+				}
+			});
+		});
+
+		// Load saved profile
+		const savedProfile = JSON.parse(localStorage.getItem('companyProfile') || '{}');
+		if(savedProfile.name) {
+			document.getElementById('company-name').value = savedProfile.name || '';
+			document.getElementById('company-industry').value = savedProfile.industry || '';
+			document.getElementById('company-size').value = savedProfile.size || '';
+			document.getElementById('company-website').value = savedProfile.website || '';
+			document.getElementById('company-location').value = savedProfile.location || '';
+			document.getElementById('company-description').value = savedProfile.description || '';
+			document.getElementById('contact-person').value = savedProfile.contact || '';
+			document.getElementById('contact-email').value = savedProfile.email || '';
+			updateProfilePreview();
+		}
+
+		// Initialize
+		renderPostedJobs();
+	</script>
+</body>
+</html>

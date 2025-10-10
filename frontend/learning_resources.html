@@ -1,0 +1,2492 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Resources - AcadX</title>
+    <link crossorigin="" href="https://fonts.gstatic.com/" rel="preconnect" />
+    <link as="style" href="https://fonts.googleapis.com/css2?display=swap&amp;family=Space+Grotesk:wght@400;500;700"
+        onload="this.rel='stylesheet'" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=container-queries"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        'acadx-dark-blue': '#1a1b26',
+                        'acadx-purple': '#6c5cf6',
+                        'acadx-light-purple': '#a29bfe',
+                        'acadx-gradient-start': '#6c5cf6',
+                        'acadx-gradient-end': '#a29bfe',
+                        'card-background': '#2d2e3b',
+                        'card-border': '#4a4b5d',
+                        "primary": "#6c5cf6",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#1a1b26",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"]
+                    },
+                    backgroundImage: {
+                        'gradient-main': 'linear-gradient(135deg, #1a1b26, #2d2e3b)',
+                        'gradient-button': 'linear-gradient(90deg, #6c5cf6, #a29bfe)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Base animations and transitions */
+        .card-container {
+            perspective: 1000px;
+        }
+
+        .card {
+            transition: transform 0.5s, box-shadow 0.5s;
+            transform-style: preserve-3d;
+        }
+
+        /* Fade in animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        .fade-in-delay-1 {
+            animation-delay: 0.2s;
+        }
+
+        .fade-in-delay-2 {
+            animation-delay: 0.4s;
+        }
+
+        .fade-in-delay-3 {
+            animation-delay: 0.6s;
+        }
+
+        /* Button hover animations */
+        .btn-animated {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .btn-animated::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-animated:hover::before {
+            left: 100%;
+        }
+
+        /* Floating animation for header */
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        /* Pulse animation for logo */
+        .pulse-glow {
+            animation: pulseGlow 2s ease-in-out infinite alternate;
+        }
+
+        /* Gradient text animation */
+        .gradient-text {
+            background: linear-gradient(-45deg, #6c5cf6, #a29bfe, #c084fc, #6c5cf6);
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 3s ease infinite;
+        }
+
+        /* Card entrance animations */
+        .card-entrance {
+            opacity: 0;
+            transform: translateY(50px) scale(0.9);
+            animation: cardEntrance 0.6s ease-out forwards;
+        }
+
+        .card-entrance:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .card-entrance:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .card-entrance:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        .card-entrance:nth-child(4) {
+            animation-delay: 0.4s;
+        }
+
+        /* Keyframe animations */
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes floating {
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes pulseGlow {
+            0% {
+                filter: drop-shadow(0 0 5px rgba(108, 92, 246, 0.3));
+            }
+
+            100% {
+                filter: drop-shadow(0 0 20px rgba(108, 92, 246, 0.6));
+            }
+        }
+
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        @keyframes cardEntrance {
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Enhanced blob animations */
+        @keyframes move-blob-1 {
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1) rotate(0deg);
+                opacity: 0.7;
+            }
+
+            25% {
+                transform: translate(40vw, 20vh) scale(1.2) rotate(90deg);
+                opacity: 0.9;
+            }
+
+            50% {
+                transform: translate(60vw, 80vh) scale(0.8) rotate(180deg);
+                opacity: 0.5;
+            }
+
+            75% {
+                transform: translate(10vw, 60vh) scale(1.1) rotate(270deg);
+                opacity: 0.8;
+            }
+        }
+
+        @keyframes move-blob-2 {
+            0%,
+            100% {
+                transform: translate(80vw, 20vh) scale(1) rotate(0deg);
+                opacity: 0.6;
+            }
+
+            25% {
+                transform: translate(50vw, 50vh) scale(1.3) rotate(-90deg);
+                opacity: 0.8;
+            }
+
+            50% {
+                transform: translate(20vw, 70vh) scale(0.9) rotate(-180deg);
+                opacity: 0.4;
+            }
+
+            75% {
+                transform: translate(90vw, 40vh) scale(1.2) rotate(-270deg);
+                opacity: 0.7;
+            }
+        }
+
+        @keyframes move-blob-3 {
+            0%,
+            100% {
+                transform: translate(30vw, 70vh) scale(1) rotate(0deg);
+                opacity: 0.5;
+            }
+
+            25% {
+                transform: translate(70vw, 10vh) scale(0.8) rotate(45deg);
+                opacity: 0.7;
+            }
+
+            50% {
+                transform: translate(10vw, 10vh) scale(1.2) rotate(90deg);
+                opacity: 0.9;
+            }
+
+            75% {
+                transform: translate(50vw, 90vh) scale(1.1) rotate(135deg);
+                opacity: 0.6;
+            }
+        }
+
+        /* Enhanced blob styles */
+        .animate-blob-1 {
+            width: 40vw;
+            height: 40vw;
+            min-width: 300px;
+            min-height: 300px;
+            animation: move-blob-1 20s infinite ease-in-out;
+            filter: blur(40px);
+        }
+
+        .animate-blob-2 {
+            width: 30vw;
+            height: 30vw;
+            min-width: 200px;
+            min-height: 200px;
+            animation: move-blob-2 25s infinite ease-in-out;
+            filter: blur(35px);
+        }
+
+        .animate-blob-3 {
+            width: 35vw;
+            height: 35vw;
+            min-width: 250px;
+            min-height: 250px;
+            animation: move-blob-3 18s infinite ease-in-out;
+            filter: blur(45px);
+        }
+
+        /* Mouse-controlled background elements */
+        .mouse-follower {
+            position: fixed;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1;
+            transition: all 0.1s ease-out;
+        }
+
+        .mouse-follower-1 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(108, 92, 246, 0.15) 0%, transparent 70%);
+            filter: blur(60px);
+        }
+
+        .mouse-follower-2 {
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(162, 155, 254, 0.1) 0%, transparent 70%);
+            filter: blur(40px);
+        }
+
+        .mouse-follower-3 {
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(192, 132, 252, 0.2) 0%, transparent 70%);
+            filter: blur(30px);
+        }
+
+        /* Theme toggle button */
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(108, 92, 246, 0.1);
+            border: 1px solid rgba(108, 92, 246, 0.2);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .theme-toggle:hover {
+            background: rgba(108, 92, 246, 0.2);
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(108, 92, 246, 0.3);
+        }
+
+        .theme-toggle svg {
+            transition: all 0.3s ease;
+        }
+
+        /* Sidebar styles */
+        .sidebar {
+            transition: transform 0.3s ease;
+        }
+
+        .sidebar.closed {
+            transform: translateX(-100%);
+        }
+
+        /* Resource card styles */
+        .resource-card {
+            transition: all 0.3s ease;
+        }
+
+        .resource-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(108, 92, 246, 0.1);
+        }
+
+        /* Progress bar styles */
+        .progress-bar {
+            transition: width 0.3s ease;
+        }
+
+        /* Category badge styles */
+        .category-badge {
+            transition: all 0.3s ease;
+        }
+
+        .category-badge:hover {
+            transform: scale(1.05);
+        }
+
+        /* Learning path styles */
+        .learning-path {
+            position: relative;
+        }
+
+        .learning-path::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, #6c5cf6, #a29bfe);
+            transform: translateX(-50%);
+        }
+
+        .learning-step {
+            position: relative;
+        }
+
+        .learning-step::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 20px;
+            width: 12px;
+            height: 12px;
+            background: #6c5cf6;
+            border-radius: 50%;
+            transform: translateX(-50%);
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px rgba(108, 92, 246, 0.2);
+        }
+
+        /* Light theme styles */
+        .light .mouse-follower-1 {
+            background: radial-gradient(circle, rgba(108, 92, 246, 0.08) 0%, transparent 70%);
+        }
+
+        .light .mouse-follower-2 {
+            background: radial-gradient(circle, rgba(162, 155, 254, 0.06) 0%, transparent 70%);
+        }
+
+        .light .mouse-follower-3 {
+            background: radial-gradient(circle, rgba(192, 132, 252, 0.1) 0%, transparent 70%);
+        }
+
+        /* Light theme background blobs */
+        .light #blob {
+            background: rgba(108, 92, 246, 0.1) !important;
+        }
+
+        .light #blob2 {
+            background: rgba(162, 155, 254, 0.08) !important;
+        }
+
+        .light #blob3 {
+            background: rgba(192, 132, 252, 0.12) !important;
+        }
+
+        /* Light theme text colors */
+        .light .text-acadx-light-purple {
+            color: #6b7280 !important;
+        }
+
+        .light .text-zinc-600 {
+            color: #6b7280 !important;
+        }
+
+        .light .text-zinc-400 {
+            color: #9ca3af !important;
+        }
+
+        /* Light theme card backgrounds */
+        .light .bg-card-background {
+            background-color: #ffffff !important;
+            border-color: #e5e7eb !important;
+        }
+
+        /* Light theme navbar */
+        .light .border-zinc-200\/50 {
+            border-color: rgba(229, 231, 235, 0.5) !important;
+        }
+
+        /* Responsive animations */
+        @media (max-width: 768px) {
+            .fade-in {
+                animation-duration: 0.6s;
+            }
+
+            .card-entrance {
+                animation-duration: 0.4s;
+            }
+        }
+
+        /* Modal styles */
+        .modal {
+            transition: all 0.3s ease;
+        }
+
+        .modal-backdrop {
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
+        }
+
+        /* Search input styles */
+        .search-input {
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(108, 92, 246, 0.15);
+        }
+
+        /* Tab styles */
+        .tab {
+            transition: all 0.3s ease;
+        }
+
+        .tab.active {
+            background: linear-gradient(90deg, #6c5cf6, #a29bfe);
+            color: white;
+        }
+
+        /* Loading spinner */
+        .spinner {
+            border: 2px solid #f3f3f3;
+            border-top: 2px solid #6c5cf6;
+            border-radius: 50%;
+            width: 16px;
+            height: 16px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark font-display text-zinc-900 dark:text-zinc-100">
+    <!-- Theme Toggle Button -->
+    <button id="theme-toggle" class="theme-toggle">
+        <svg id="sun-icon" class="w-5 h-5 text-white hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z">
+            </path>
+        </svg>
+        <svg id="moon-icon" class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z">
+            </path>
+        </svg>
+    </button>
+
+    <!-- Background Animation Blobs -->
+    <div class="fixed inset-0 z-0 overflow-hidden" id="blob-container">
+        <div class="absolute bg-primary/20 dark:bg-primary/30 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob-1"
+            id="blob"></div>
+        <div class="absolute bg-primary/20 dark:bg-primary/30 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob-2"
+            id="blob2" style="animation-delay: 2s;"></div>
+        <div class="absolute bg-primary/20 dark:bg-primary/30 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob-3"
+            id="blob3" style="animation-delay: 4s;"></div>
+    </div>
+
+    <!-- Mouse-Controlled Background Elements -->
+    <div class="mouse-follower mouse-follower-1" id="mouse-follower-1"></div>
+    <div class="mouse-follower mouse-follower-2" id="mouse-follower-2"></div>
+    <div class="mouse-follower mouse-follower-3" id="mouse-follower-3"></div>
+
+    <!-- Dashboard Layout -->
+    <div class="relative z-10 flex min-h-screen">
+        <!-- Sidebar -->
+        <div id="sidebar" class="sidebar fixed inset-y-0 left-0 z-50 w-64 bg-card-background border-r border-card-border transform transition-transform duration-300 ease-in-out">
+            <!-- Sidebar Header -->
+            <div class="flex items-center justify-between p-6 border-b border-card-border">
+                <div class="flex items-center gap-3">
+                    <svg class="h-8 w-8 text-primary pulse-glow" fill="none" stroke="currentColor"
+                        viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 14l9-5-9-5-9 5 9 5z"></path>
+                        <path
+                            d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-5.998 12.078 12.078 0 01.665-6.479L12 14z">
+                        </path>
+                        <path
+                            d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-5.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222 4 2.222V20M12 14L8 12l4-2.222L16 12l-4 2z"
+                            stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+                    </svg>
+                    <h2 class="text-xl font-bold text-zinc-900 dark:text-zinc-100 gradient-text">AcadX</h2>
+                </div>
+                <button id="sidebar-toggle" class="md:hidden p-2 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- User Profile -->
+            <div class="p-6 border-b border-card-border">
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-full bg-gradient-button flex items-center justify-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" class="text-white">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-zinc-900 dark:text-zinc-100" id="user-name">Student User</h3>
+                        <p class="text-sm text-zinc-600 dark:text-zinc-400" id="user-university">University Student</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation Menu -->
+            <nav class="p-6 space-y-2">
+                <a href="student_dashboard.html" class="nav-item flex items-center gap-3 p-3 rounded-lg text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-all">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <rect x="3" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="14" width="7" height="7"></rect>
+                        <rect x="3" y="14" width="7" height="7"></rect>
+                    </svg>
+                    Dashboard
+                </a>
+                
+                <a href="internship_portal.html" class="nav-item flex items-center gap-3 p-3 rounded-lg text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-all">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                        <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                    </svg>
+                    Internships
+                </a>
+                
+                <a href="#learning" class="nav-item active flex items-center gap-3 p-3 rounded-lg text-zinc-900 dark:text-zinc-100 bg-primary/10 border border-primary/20 transition-all">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" class="text-primary">
+                        <path d="M9 12l2 2 4-4"></path>
+                        <path d="M21 12c-1 0-3-1-3-3s2-3 3-3 3 1 3 3-2 3-3 3"></path>
+                        <path d="M3 12c1 0 3-1 3-3s-2-3-3-3-3 1-3 3 2 3 3 3"></path>
+                        <path d="M12 3c0 1-1 3-3 3s-3-2-3-3 1-3 3-3 3 2 3 3"></path>
+                        <path d="M12 21c0-1 1-3 3-3s3 2 3 3-1 3-3 3-3-2-3-3"></path>
+                    </svg>
+                    Learning Resources
+                </a>
+                
+                <a href="#portfolio" class="nav-item flex items-center gap-3 p-3 rounded-lg text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-all">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <rect width="20" height="14" x="2" y="3" rx="2" ry="2"></rect>
+                        <line x1="8" y1="21" x2="16" y2="21"></line>
+                        <line x1="12" y1="17" x2="12" y2="21"></line>
+                    </svg>
+                    Portfolio
+                </a>
+                
+                <a href="#applications" class="nav-item flex items-center gap-3 p-3 rounded-lg text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-all">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14,2 14,8 20,8"></polyline>
+                        <line x1="16" y1="13" x2="8" y2="13"></line>
+                        <line x1="16" y1="17" x2="8" y2="17"></line>
+                    </svg>
+                    Applications
+                </a>
+                
+                <a href="#profile" class="nav-item flex items-center gap-3 p-3 rounded-lg text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-all">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                    Profile
+                </a>
+            </nav>
+        </div>
+
+        <!-- Main Content -->
+        <div class="flex-1 ml-0 md:ml-64">
+            <!-- Top Navigation -->
+            <header class="bg-card-background border-b border-card-border px-6 py-4">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-4">
+                        <button id="mobile-sidebar-toggle" class="md:hidden p-2 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                            </svg>
+                        </button>
+                        <h1 class="text-2xl font-bold text-zinc-900 dark:text-zinc-100">Learning Resources</h1>
+                    </div>
+                    
+                    <div class="flex items-center gap-4">
+                        <!-- AI Recommendations Toggle -->
+                        <button id="ai-recommendations-toggle" class="px-4 py-2 bg-primary/10 text-primary rounded-lg hover:bg-primary/20 transition-colors">
+                            <svg class="w-5 h-5 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                            </svg>
+                            AI Recommendations
+                        </button>
+                        
+                        <!-- Notifications -->
+                        <button class="relative p-2 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path>
+                            </svg>
+                            <span class="absolute top-0 right-0 w-2 h-2 bg-red-500 rounded-full"></span>
+                        </button>
+                        
+                        <!-- User Menu -->
+                        <div class="relative">
+                            <button class="flex items-center gap-2 p-2 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800">
+                                <div class="w-8 h-8 rounded-full bg-gradient-button flex items-center justify-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" class="text-white">
+                                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                        <circle cx="12" cy="7" r="4"></circle>
+                                    </svg>
+                                </div>
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Learning Resources Content -->
+            <main class="p-6">
+                <!-- Welcome Section -->
+                <div class="mb-8 fade-in">
+                    <h2 class="text-3xl font-bold text-zinc-900 dark:text-zinc-100 mb-2">
+                        Enhance Your Skills with <span class="gradient-text">Personalized Learning</span> 📚
+                    </h2>
+                    <p class="text-lg text-zinc-600 dark:text-zinc-400">
+                        Access curated courses, articles, and hands-on projects tailored to your career goals.
+                    </p>
+                </div>
+
+                <!-- Search and Filter Section -->
+                <div class="bg-card-background border border-card-border rounded-xl p-6 mb-8 fade-in fade-in-delay-1">
+                    <!-- Search Bar -->
+                    <div class="relative mb-6">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <svg class="h-5 w-5 text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                            </svg>
+                        </div>
+                        <input type="text" id="search-input" placeholder="Search for courses, articles, or skills..."
+                            class="search-input block w-full pl-10 pr-3 py-3 border border-zinc-300 dark:border-zinc-600 rounded-lg bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                    </div>
+
+                    <!-- Resource Type Tabs -->
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <button class="tab active px-4 py-2 rounded-full text-white transition-all" data-type="all">
+                            All Resources
+                        </button>
+                        <button class="tab px-4 py-2 rounded-full bg-zinc-200 dark:bg-zinc-700 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-300 dark:hover:bg-zinc-600 transition-all" data-type="courses">
+                            Online Courses
+                        </button>
+                        <button class="tab px-4 py-2 rounded-full bg-zinc-200 dark:bg-zinc-700 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-300 dark:hover:bg-zinc-600 transition-all" data-type="articles">
+                            Articles & Guides
+                        </button>
+                        <button class="tab px-4 py-2 rounded-full bg-zinc-200 dark:bg-zinc-700 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-300 dark:hover:bg-zinc-600 transition-all" data-type="projects">
+                            Projects & Exercises
+                        </button>
+                    </div>
+
+                    <!-- Category Filters -->
+                    <div class="flex flex-wrap gap-2">
+                        <button class="category-badge px-3 py-1 rounded-full bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 text-sm hover:bg-blue-200 dark:hover:bg-blue-900/50 transition-all" data-category="programming">
+                            Programming
+                        </button>
+                        <button class="category-badge px-3 py-1 rounded-full bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 text-sm hover:bg-green-200 dark:hover:bg-green-900/50 transition-all" data-category="design">
+                            Design
+                        </button>
+                        <button class="category-badge px-3 py-1 rounded-full bg-purple-100 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400 text-sm hover:bg-purple-200 dark:hover:bg-purple-900/50 transition-all" data-category="data-science">
+                            Data Science
+                        </button>
+                        <button class="category-badge px-3 py-1 rounded-full bg-orange-100 dark:bg-orange-900/30 text-orange-600 dark:text-orange-400 text-sm hover:bg-orange-200 dark:hover:bg-orange-900/50 transition-all" data-category="business">
+                            Business
+                        </button>
+                        <button class="category-badge px-3 py-1 rounded-full bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 text-sm hover:bg-red-200 dark:hover:bg-red-900/50 transition-all" data-category="soft-skills">
+                            Soft Skills
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Learning Progress Overview -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8 fade-in fade-in-delay-2">
+                    <div class="bg-card-background border border-card-border rounded-xl p-6 resource-card">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-lg font-semibold text-zinc-900 dark:text-zinc-100">Courses Completed</h3>
+                            <svg class="w-8 h-8 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4"></path>
+                            </svg>
+                        </div>
+                        <div class="text-3xl font-bold text-zinc-900 dark:text-zinc-100 mb-2">12</div>
+                        <div class="text-sm text-zinc-600 dark:text-zinc-400">Out of 24 enrolled</div>
+                        <div class="w-full bg-zinc-200 dark:bg-zinc-700 rounded-full h-2 mt-3">
+                            <div class="progress-bar bg-green-500 h-2 rounded-full" style="width: 50%"></div>
+                        </div>
+                    </div>
+
+                    <div class="bg-card-background border border-card-border rounded-xl p-6 resource-card">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-lg font-semibold text-zinc-900 dark:text-zinc-100">Articles Read</h3>
+                            <svg class="w-8 h-8 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                            </svg>
+                        </div>
+                        <div class="text-3xl font-bold text-zinc-900 dark:text-zinc-100 mb-2">47</div>
+                        <div class="text-sm text-zinc-600 dark:text-zinc-400">This month</div>
+                        <div class="w-full bg-zinc-200 dark:bg-zinc-700 rounded-full h-2 mt-3">
+                            <div class="progress-bar bg-blue-500 h-2 rounded-full" style="width: 78%"></div>
+                        </div>
+                    </div>
+
+                    <div class="bg-card-background border border-card-border rounded-xl p-6 resource-card">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-lg font-semibold text-zinc-900 dark:text-zinc-100">Projects Built</h3>
+                            <svg class="w-8 h-8 text-purple-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+                            </svg>
+                        </div>
+                        <div class="text-3xl font-bold text-zinc-900 dark:text-zinc-100 mb-2">8</div>
+                        <div class="text-sm text-zinc-600 dark:text-zinc-400">Portfolio ready</div>
+                        <div class="w-full bg-zinc-200 dark:bg-zinc-700 rounded-full h-2 mt-3">
+                            <div class="progress-bar bg-purple-500 h-2 rounded-full" style="width: 67%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Faculty Recommendations Section -->
+                <div id="faculty-recommendations" class="bg-gradient-to-r from-green-50 to-blue-50 dark:from-green-900/20 dark:to-blue-900/20 border border-green-200 dark:border-green-800 rounded-xl p-6 mb-8 fade-in fade-in-delay-2">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-green-100 dark:bg-green-900/30 flex items-center justify-center">
+                                <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-zinc-900 dark:text-zinc-100">Faculty Recommendations</h3>
+                                <p class="text-sm text-zinc-600 dark:text-zinc-400">Curated by your professors and industry experts</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button id="view-all-faculty" class="text-green-600 hover:text-green-700 transition-colors text-sm">
+                                View All
+                            </button>
+                            <button id="faculty-filter-toggle" class="p-2 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors" title="Filter by Faculty">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.207A1 1 0 013 6.5V4z"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Faculty Filter Tabs -->
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <button class="faculty-filter-btn active px-3 py-1 rounded-full bg-green-600 text-white text-sm transition-all" data-faculty="all">
+                            All Faculty
+                        </button>
+                        <button class="faculty-filter-btn px-3 py-1 rounded-full bg-zinc-200 dark:bg-zinc-700 text-zinc-700 dark:text-zinc-300 text-sm hover:bg-zinc-300 dark:hover:bg-zinc-600 transition-all" data-faculty="dr-smith">
+                            Dr. Sarah Smith
+                        </button>
+                        <button class="faculty-filter-btn px-3 py-1 rounded-full bg-zinc-200 dark:bg-zinc-700 text-zinc-700 dark:text-zinc-300 text-sm hover:bg-zinc-300 dark:hover:bg-zinc-600 transition-all" data-faculty="prof-johnson">
+                            Prof. Michael Johnson
+                        </button>
+                        <button class="faculty-filter-btn px-3 py-1 rounded-full bg-zinc-200 dark:bg-zinc-700 text-zinc-700 dark:text-zinc-300 text-sm hover:bg-zinc-300 dark:hover:bg-zinc-600 transition-all" data-faculty="dr-williams">
+                            Dr. Emily Williams
+                        </button>
+                        <button class="faculty-filter-btn px-3 py-1 rounded-full bg-zinc-200 dark:bg-zinc-700 text-zinc-700 dark:text-zinc-300 text-sm hover:bg-zinc-300 dark:hover:bg-zinc-600 transition-all" data-faculty="industry-experts">
+                            Industry Experts
+                        </button>
+                    </div>
+
+                    <!-- Faculty Recommendations Grid -->
+                    <div id="faculty-recommendations-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <!-- Faculty recommendations will be dynamically generated here -->
+                    </div>
+
+                    <!-- Faculty Insights -->
+                    <div class="mt-6 bg-white dark:bg-zinc-800 rounded-lg p-4 border border-zinc-200 dark:border-zinc-700">
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-full bg-green-100 dark:bg-green-900/30 flex items-center justify-center flex-shrink-0">
+                                <svg class="w-4 h-4 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </div>
+                            <div class="flex-1">
+                                <h4 class="font-medium text-zinc-900 dark:text-zinc-100 mb-1">Faculty Insight</h4>
+                                <p class="text-sm text-zinc-600 dark:text-zinc-400" id="faculty-insight">
+                                    "Based on current industry trends and your academic progress, I recommend focusing on modern JavaScript frameworks and cloud technologies. These skills are essential for today's software development roles." - Dr. Sarah Smith, Computer Science Department
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Recommendations Section -->
+                <div id="ai-recommendations" class="bg-gradient-to-r from-primary/10 to-acadx-light-purple/10 border border-primary/20 rounded-xl p-6 mb-8 fade-in fade-in-delay-3">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center">
+                                <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-zinc-900 dark:text-zinc-100">AI-Powered Recommendations</h3>
+                                <p class="text-sm text-zinc-600 dark:text-zinc-400">Personalized for your profile and goals</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button id="refresh-ai-recommendations" class="p-2 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors" title="Refresh recommendations">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                                </svg>
+                            </button>
+                            <button id="ai-settings" class="p-2 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors" title="AI Settings">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- AI Recommendation Filters -->
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <button class="ai-filter-btn active px-3 py-1 rounded-full bg-primary text-white text-sm transition-all" data-filter="all">
+                            All Recommendations
+                        </button>
+                        <button class="ai-filter-btn px-3 py-1 rounded-full bg-zinc-200 dark:bg-zinc-700 text-zinc-700 dark:text-zinc-300 text-sm hover:bg-zinc-300 dark:hover:bg-zinc-600 transition-all" data-filter="high-priority">
+                            High Priority
+                        </button>
+                        <button class="ai-filter-btn px-3 py-1 rounded-full bg-zinc-200 dark:bg-zinc-700 text-zinc-700 dark:text-zinc-300 text-sm hover:bg-zinc-300 dark:hover:bg-zinc-600 transition-all" data-filter="skill-gap">
+                            Fill Skill Gaps
+                        </button>
+                        <button class="ai-filter-btn px-3 py-1 rounded-full bg-zinc-200 dark:bg-zinc-700 text-zinc-700 dark:text-zinc-300 text-sm hover:bg-zinc-300 dark:hover:bg-zinc-600 transition-all" data-filter="career-goals">
+                            Career Goals
+                        </button>
+                    </div>
+
+                    <!-- AI Insights -->
+                    <div class="bg-white dark:bg-zinc-800 rounded-lg p-4 border border-zinc-200 dark:border-zinc-700 mb-4">
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-full bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center flex-shrink-0">
+                                <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </div>
+                            <div class="flex-1">
+                                <h4 class="font-medium text-zinc-900 dark:text-zinc-100 mb-1">AI Insight</h4>
+                                <p class="text-sm text-zinc-600 dark:text-zinc-400" id="ai-insight">
+                                    Based on your profile and recent internship applications, we recommend focusing on JavaScript and React skills. These are the most requested skills in your target positions.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- AI Recommendations Grid -->
+                    <div id="ai-recommendations-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <!-- AI recommendations will be dynamically generated here -->
+                    </div>
+
+                    <!-- AI Learning Path Suggestion -->
+                    <div class="mt-6 bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-900/20 dark:to-purple-900/20 rounded-lg p-4 border border-blue-200 dark:border-blue-800">
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="w-8 h-8 rounded-full bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center">
+                                <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"></path>
+                                </svg>
+                            </div>
+                            <h4 class="font-semibold text-zinc-900 dark:text-zinc-100">Suggested Learning Path</h4>
+                        </div>
+                        <p class="text-sm text-zinc-600 dark:text-zinc-400 mb-3">
+                            Based on your current progress and career goals, we suggest following this optimized learning sequence:
+                        </p>
+                        <div class="flex items-center gap-2 text-sm">
+                            <span class="px-2 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-600 rounded-full">1. Complete JavaScript</span>
+                            <svg class="w-4 h-4 text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                            </svg>
+                            <span class="px-2 py-1 bg-green-100 dark:bg-green-900/30 text-green-600 rounded-full">2. Learn React</span>
+                            <svg class="w-4 h-4 text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                            </svg>
+                            <span class="px-2 py-1 bg-purple-100 dark:bg-purple-900/30 text-purple-600 rounded-full">3. Build Projects</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Learning Paths -->
+                <div class="mb-8 fade-in fade-in-delay-3">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-2xl font-bold text-zinc-900 dark:text-zinc-100">Recommended Learning Paths</h3>
+                        <button class="text-primary hover:text-primary/80 transition-colors">View All Paths</button>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <!-- Frontend Development Path -->
+                        <div class="bg-card-background border border-card-border rounded-xl p-6 resource-card">
+                            <div class="flex items-center gap-3 mb-4">
+                                <div class="w-12 h-12 rounded-xl bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center">
+                                    <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="text-lg font-semibold text-zinc-900 dark:text-zinc-100">Frontend Development</h4>
+                                    <p class="text-sm text-zinc-600 dark:text-zinc-400">8 courses • 12 weeks</p>
+                                </div>
+                            </div>
+                            
+                            <div class="learning-path space-y-4">
+                                <div class="learning-step bg-white dark:bg-zinc-800 rounded-lg p-4 border border-zinc-200 dark:border-zinc-700">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <h5 class="font-medium text-zinc-900 dark:text-zinc-100">HTML & CSS Basics</h5>
+                                        <span class="px-2 py-1 text-xs bg-green-100 dark:bg-green-900/30 text-green-600 rounded-full">Completed</span>
+                                    </div>
+                                    <p class="text-sm text-zinc-600 dark:text-zinc-400">Learn the fundamentals of web structure and styling</p>
+                                </div>
+                                
+                                <div class="learning-step bg-white dark:bg-zinc-800 rounded-lg p-4 border border-zinc-200 dark:border-zinc-700">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <h5 class="font-medium text-zinc-900 dark:text-zinc-100">JavaScript Fundamentals</h5>
+                                        <span class="px-2 py-1 text-xs bg-blue-100 dark:bg-blue-900/30 text-blue-600 rounded-full">In Progress</span>
+                                    </div>
+                                    <p class="text-sm text-zinc-600 dark:text-zinc-400">Master JavaScript programming concepts</p>
+                                    <div class="w-full bg-zinc-200 dark:bg-zinc-700 rounded-full h-2 mt-3">
+                                        <div class="progress-bar bg-blue-500 h-2 rounded-full" style="width: 65%"></div>
+                                    </div>
+                                </div>
+                                
+                                <div class="learning-step bg-white dark:bg-zinc-800 rounded-lg p-4 border border-zinc-200 dark:border-zinc-700">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <h5 class="font-medium text-zinc-900 dark:text-zinc-100">React Development</h5>
+                                        <span class="px-2 py-1 text-xs bg-zinc-100 dark:bg-zinc-700 text-zinc-600 dark:text-zinc-400 rounded-full">Upcoming</span>
+                                    </div>
+                                    <p class="text-sm text-zinc-600 dark:text-zinc-400">Build interactive user interfaces</p>
+                                </div>
+                            </div>
+                            
+                            <button class="w-full mt-4 px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors btn-animated">
+                                Continue Learning Path
+                            </button>
+                        </div>
+
+                        <!-- Data Science Path -->
+                        <div class="bg-card-background border border-card-border rounded-xl p-6 resource-card">
+                            <div class="flex items-center gap-3 mb-4">
+                                <div class="w-12 h-12 rounded-xl bg-green-100 dark:bg-green-900/30 flex items-center justify-center">
+                                    <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="text-lg font-semibold text-zinc-900 dark:text-zinc-100">Data Science</h4>
+                                    <p class="text-sm text-zinc-600 dark:text-zinc-400">10 courses • 16 weeks</p>
+                                </div>
+                            </div>
+                            
+                            <div class="learning-path space-y-4">
+                                <div class="learning-step bg-white dark:bg-zinc-800 rounded-lg p-4 border border-zinc-200 dark:border-zinc-700">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <h5 class="font-medium text-zinc-900 dark:text-zinc-100">Python Basics</h5>
+                                        <span class="px-2 py-1 text-xs bg-zinc-100 dark:bg-zinc-700 text-zinc-600 dark:text-zinc-400 rounded-full">Not Started</span>
+                                    </div>
+                                    <p class="text-sm text-zinc-600 dark:text-zinc-400">Learn Python programming fundamentals</p>
+                                </div>
+                                
+                                <div class="learning-step bg-white dark:bg-zinc-800 rounded-lg p-4 border border-zinc-200 dark:border-zinc-700">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <h5 class="font-medium text-zinc-900 dark:text-zinc-100">Data Analysis with Pandas</h5>
+                                        <span class="px-2 py-1 text-xs bg-zinc-100 dark:bg-zinc-700 text-zinc-600 dark:text-zinc-400 rounded-full">Not Started</span>
+                                    </div>
+                                    <p class="text-sm text-zinc-600 dark:text-zinc-400">Manipulate and analyze datasets</p>
+                                </div>
+                                
+                                <div class="learning-step bg-white dark:bg-zinc-800 rounded-lg p-4 border border-zinc-200 dark:border-zinc-700">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <h5 class="font-medium text-zinc-900 dark:text-zinc-100">Machine Learning</h5>
+                                        <span class="px-2 py-1 text-xs bg-zinc-100 dark:bg-zinc-700 text-zinc-600 dark:text-zinc-400 rounded-full">Not Started</span>
+                                    </div>
+                                    <p class="text-sm text-zinc-600 dark:text-zinc-400">Build predictive models</p>
+                                </div>
+                            </div>
+                            
+                            <button class="w-full mt-4 px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors btn-animated">
+                                Start Learning Path
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Featured Resources -->
+                <div class="mb-8 fade-in fade-in-delay-4">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-2xl font-bold text-zinc-900 dark:text-zinc-100">Featured Resources</h3>
+                        <div class="flex items-center gap-2">
+                            <button id="view-all" class="text-primary hover:text-primary/80 transition-colors">View All</button>
+                            <button id="refresh-resources" class="p-2 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Resources Grid -->
+                    <div id="resources-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- Resources will be dynamically loaded here -->
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Resource Modal -->
+    <div id="resource-modal" class="modal fixed inset-0 z-50 hidden">
+        <div class="modal-backdrop absolute inset-0"></div>
+        <div class="relative z-10 flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white dark:bg-zinc-800 rounded-xl shadow-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+                <div class="p-6">
+                    <!-- Modal Header -->
+                    <div class="flex items-center justify-between mb-6">
+                        <div>
+                            <span id="modal-category" class="px-3 py-1 text-xs bg-primary/10 text-primary rounded-full mb-2 inline-block">COURSE</span>
+                            <h3 id="modal-title" class="text-xl font-bold text-zinc-900 dark:text-zinc-100">Resource Title</h3>
+                        </div>
+                        <button id="close-resource-modal" class="p-2 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-700">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- Modal Content -->
+                    <div id="modal-content" class="space-y-6">
+                        <!-- Content will be dynamically loaded here -->
+                    </div>
+
+                    <!-- Modal Actions -->
+                    <div class="flex items-center justify-end gap-4 mt-6 pt-6 border-t border-zinc-200 dark:border-zinc-700">
+                        <button id="cancel-resource" class="px-4 py-2 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">
+                            Close
+                        </button>
+                        <button id="start-resource" class="px-6 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors btn-animated">
+                            Start Learning
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample learning resources data
+        const resourcesData = [
+            {
+                id: 1,
+                type: 'course',
+                category: 'programming',
+                title: 'JavaScript Fundamentals',
+                provider: 'CodeAcademy',
+                duration: '40 hours',
+                level: 'Beginner',
+                rating: 4.8,
+                students: 15420,
+                description: 'Master the fundamentals of JavaScript programming with hands-on exercises and real-world projects.',
+                skills: ['JavaScript', 'DOM Manipulation', 'ES6', 'Async Programming'],
+                price: 'Free',
+                url: '#',
+                progress: 65,
+                featured: true,
+                aiScore: 95,
+                aiReason: 'Essential for your internship applications'
+            },
+            {
+                id: 2,
+                type: 'article',
+                category: 'soft-skills',
+                title: 'How to Write a Winning Resume',
+                provider: 'CareerBuilder',
+                duration: '15 min read',
+                level: 'All Levels',
+                rating: 4.6,
+                students: 8750,
+                description: 'Learn the essential tips and tricks to create a resume that stands out to employers.',
+                skills: ['Resume Writing', 'Career Development', 'Job Applications'],
+                price: 'Free',
+                url: '#',
+                progress: 100,
+                featured: true,
+                aiScore: 88,
+                aiReason: 'Improve your application success rate'
+            },
+            {
+                id: 3,
+                type: 'project',
+                category: 'programming',
+                title: 'Build a Todo App with React',
+                provider: 'FreeCodeCamp',
+                duration: '8 hours',
+                level: 'Intermediate',
+                rating: 4.9,
+                students: 22150,
+                description: 'Create a fully functional todo application using React hooks and modern JavaScript.',
+                skills: ['React', 'JavaScript', 'State Management', 'CSS'],
+                price: 'Free',
+                url: '#',
+                progress: 0,
+                featured: true,
+                aiScore: 92,
+                aiReason: 'Practice React and state management'
+            },
+            {
+                id: 4,
+                type: 'course',
+                category: 'design',
+                title: 'UI/UX Design Principles',
+                provider: 'Design+',
+                duration: '25 hours',
+                level: 'Beginner',
+                rating: 4.7,
+                students: 12800,
+                description: 'Learn the fundamental principles of user interface and user experience design.',
+                skills: ['Figma', 'User Research', 'Prototyping', 'Design Systems'],
+                price: '$49',
+                url: '#',
+                progress: 0,
+                featured: false,
+                aiScore: 75,
+                aiReason: 'Complement your technical skills'
+            },
+            {
+                id: 5,
+                type: 'article',
+                category: 'business',
+                title: 'Interview Tips for Tech Internships',
+                provider: 'TechCareer',
+                duration: '12 min read',
+                level: 'All Levels',
+                rating: 4.5,
+                students: 9650,
+                description: 'Comprehensive guide to acing technical interviews for internship positions.',
+                skills: ['Interview Skills', 'Technical Interviews', 'Problem Solving'],
+                price: 'Free',
+                url: '#',
+                progress: 100,
+                featured: false,
+                aiScore: 85,
+                aiReason: 'Prepare for upcoming interviews'
+            },
+            {
+                id: 6,
+                type: 'course',
+                category: 'data-science',
+                title: 'Python for Data Analysis',
+                provider: 'DataCamp',
+                duration: '35 hours',
+                level: 'Intermediate',
+                rating: 4.8,
+                students: 18750,
+                description: 'Learn Python programming specifically for data analysis and visualization.',
+                skills: ['Python', 'Pandas', 'NumPy', 'Matplotlib'],
+                price: '$79',
+                url: '#',
+                progress: 0,
+                featured: false,
+                aiScore: 70,
+                aiReason: 'Expand your technical toolkit'
+            }
+        ];
+
+        // AI Recommendations Data
+        const aiRecommendations = [
+            {
+                id: 101,
+                type: 'course',
+                category: 'programming',
+                title: 'Advanced JavaScript Concepts',
+                provider: 'JavaScript Mastery',
+                duration: '30 hours',
+                level: 'Intermediate',
+                rating: 4.9,
+                students: 12300,
+                description: 'Deep dive into advanced JavaScript concepts including closures, prototypes, and async programming.',
+                skills: ['Advanced JavaScript', 'Closures', 'Prototypes', 'Async/Await'],
+                price: 'Free',
+                url: '#',
+                progress: 0,
+                aiScore: 96,
+                aiReason: 'Build on your current JavaScript progress',
+                aiCategory: 'high-priority',
+                aiInsight: 'Critical for senior developer positions'
+            },
+            {
+                id: 102,
+                type: 'project',
+                category: 'programming',
+                title: 'Build a Full-Stack E-commerce App',
+                provider: 'DevProjects',
+                duration: '20 hours',
+                level: 'Advanced',
+                rating: 4.8,
+                students: 8900,
+                description: 'Create a complete e-commerce application with React frontend and Node.js backend.',
+                skills: ['React', 'Node.js', 'MongoDB', 'Payment Integration'],
+                price: 'Free',
+                url: '#',
+                progress: 0,
+                aiScore: 94,
+                aiReason: 'Showcase full-stack capabilities',
+                aiCategory: 'career-goals',
+                aiInsight: 'Perfect for your portfolio'
+            },
+            {
+                id: 103,
+                type: 'article',
+                category: 'soft-skills',
+                title: 'Networking Strategies for Tech Professionals',
+                provider: 'TechNet',
+                duration: '10 min read',
+                level: 'All Levels',
+                rating: 4.4,
+                students: 5600,
+                description: 'Learn effective networking strategies specifically for the tech industry.',
+                skills: ['Networking', 'Professional Development', 'Industry Connections'],
+                price: 'Free',
+                url: '#',
+                progress: 0,
+                aiScore: 82,
+                aiReason: 'Essential for career growth',
+                aiCategory: 'skill-gap',
+                aiInsight: 'Build industry connections'
+            },
+            {
+                id: 104,
+                type: 'course',
+                category: 'programming',
+                title: 'TypeScript for React Developers',
+                provider: 'TypeScript Academy',
+                duration: '25 hours',
+                level: 'Intermediate',
+                rating: 4.7,
+                students: 11200,
+                description: 'Learn TypeScript specifically for React development with practical examples.',
+                skills: ['TypeScript', 'React', 'Type Safety', 'Modern Development'],
+                price: '$59',
+                url: '#',
+                progress: 0,
+                aiScore: 89,
+                aiReason: 'Modern development standard',
+                aiCategory: 'high-priority',
+                aiInsight: 'Industry standard for React apps'
+            },
+            {
+                id: 105,
+                type: 'project',
+                category: 'programming',
+                title: 'Build a Real-time Chat Application',
+                provider: 'Socket.io Academy',
+                duration: '15 hours',
+                level: 'Intermediate',
+                rating: 4.6,
+                students: 7800,
+                description: 'Create a real-time chat application using Socket.io and React.',
+                skills: ['Socket.io', 'React', 'Real-time Communication', 'WebSockets'],
+                price: 'Free',
+                url: '#',
+                progress: 0,
+                aiScore: 87,
+                aiReason: 'Learn real-time communication',
+                aiCategory: 'skill-gap',
+                aiInsight: 'High demand skill in industry'
+            },
+            {
+                id: 106,
+                type: 'article',
+                category: 'business',
+                title: 'How to Negotiate Your First Tech Salary',
+                provider: 'SalaryNegotiation.com',
+                duration: '18 min read',
+                level: 'All Levels',
+                rating: 4.5,
+                students: 4200,
+                description: 'Comprehensive guide to negotiating your first salary in the tech industry.',
+                skills: ['Salary Negotiation', 'Career Development', 'Professional Skills'],
+                price: 'Free',
+                url: '#',
+                progress: 0,
+                aiScore: 80,
+                aiReason: 'Prepare for job offers',
+                aiCategory: 'career-goals',
+                aiInsight: 'Maximize your earning potential'
+            }
+        ];
+
+        // User Profile Data (simulated)
+        const userProfile = {
+            experienceLevel: 'intermediate',
+            targetRoles: ['Frontend Developer', 'Full-Stack Developer'],
+            currentSkills: ['JavaScript', 'HTML', 'CSS', 'React Basics'],
+            learningGoals: ['Get internship', 'Build portfolio', 'Learn modern frameworks'],
+            timeAvailable: '10-15 hours/week',
+            preferredLearningStyle: 'hands-on'
+        };
+
+        // Faculty Data
+        const facultyData = {
+            'dr-smith': {
+                name: 'Dr. Sarah Smith',
+                title: 'Professor of Computer Science',
+                department: 'Computer Science Department',
+                expertise: ['Web Development', 'Software Engineering', 'Database Systems'],
+                avatar: '👩‍🏫',
+                bio: 'Specializes in modern web technologies and has 15+ years of industry experience.'
+            },
+            'prof-johnson': {
+                name: 'Prof. Michael Johnson',
+                title: 'Associate Professor of Data Science',
+                department: 'Data Science Department',
+                expertise: ['Machine Learning', 'Data Analysis', 'Python Programming'],
+                avatar: '👨‍💻',
+                bio: 'Former data scientist at Google with expertise in ML algorithms and big data.'
+            },
+            'dr-williams': {
+                name: 'Dr. Emily Williams',
+                title: 'Professor of Business Technology',
+                department: 'Business School',
+                expertise: ['Product Management', 'Business Strategy', 'Tech Innovation'],
+                avatar: '👩‍💼',
+                bio: 'Combines technical expertise with business acumen from her time at Microsoft.'
+            },
+            'industry-experts': {
+                name: 'Industry Experts',
+                title: 'Senior Professionals',
+                department: 'Partner Companies',
+                expertise: ['Industry Best Practices', 'Real-world Applications', 'Career Development'],
+                avatar: '👥',
+                bio: 'Contributions from senior professionals at leading tech companies.'
+            }
+        };
+
+        // Faculty Recommendations Data
+        const facultyRecommendations = [
+            {
+                id: 201,
+                type: 'course',
+                category: 'programming',
+                title: 'Advanced React Patterns',
+                provider: 'React Mastery',
+                duration: '25 hours',
+                level: 'Intermediate',
+                rating: 4.9,
+                students: 8900,
+                description: 'Master advanced React patterns including hooks, context, and performance optimization techniques.',
+                skills: ['React', 'Advanced Patterns', 'Performance', 'Hooks'],
+                price: '$89',
+                url: '#',
+                progress: 0,
+                facultyRecommender: 'dr-smith',
+                facultyReason: 'Essential for modern React development',
+                facultyNote: 'This course covers patterns you\'ll see in production React applications. Perfect for your internship preparation.',
+                recommendedDate: '2024-01-15',
+                priority: 'high'
+            },
+            {
+                id: 202,
+                type: 'article',
+                category: 'business',
+                title: 'Building Scalable Web Applications',
+                provider: 'Architecture Weekly',
+                duration: '20 min read',
+                level: 'Intermediate',
+                rating: 4.7,
+                students: 5600,
+                description: 'Learn the principles of building scalable web applications from industry experts.',
+                skills: ['Scalability', 'Architecture', 'Performance', 'Best Practices'],
+                price: 'Free',
+                url: '#',
+                progress: 0,
+                facultyRecommender: 'prof-johnson',
+                facultyReason: 'Critical for understanding system design',
+                facultyNote: 'Understanding scalability is crucial for any software engineer. This article provides excellent insights.',
+                recommendedDate: '2024-01-12',
+                priority: 'medium'
+            },
+            {
+                id: 203,
+                type: 'project',
+                category: 'programming',
+                title: 'Build a Microservices Architecture',
+                provider: 'DevOps Academy',
+                duration: '40 hours',
+                level: 'Advanced',
+                rating: 4.8,
+                students: 3200,
+                description: 'Create a complete microservices architecture with Docker, Kubernetes, and API Gateway.',
+                skills: ['Microservices', 'Docker', 'Kubernetes', 'API Design'],
+                price: '$129',
+                url: '#',
+                progress: 0,
+                facultyRecommender: 'dr-williams',
+                facultyReason: 'Industry-standard architecture pattern',
+                facultyNote: 'Microservices are the future of software architecture. This project will give you hands-on experience.',
+                recommendedDate: '2024-01-10',
+                priority: 'high'
+            },
+            {
+                id: 204,
+                type: 'course',
+                category: 'data-science',
+                title: 'Python for Machine Learning',
+                provider: 'ML Academy',
+                duration: '35 hours',
+                level: 'Intermediate',
+                rating: 4.9,
+                students: 12400,
+                description: 'Comprehensive machine learning course using Python, scikit-learn, and TensorFlow.',
+                skills: ['Python', 'Machine Learning', 'Scikit-learn', 'TensorFlow'],
+                price: '$99',
+                url: '#',
+                progress: 0,
+                facultyRecommender: 'prof-johnson',
+                facultyReason: 'Perfect complement to your data science journey',
+                facultyNote: 'This course aligns perfectly with our curriculum and will prepare you for advanced ML topics.',
+                recommendedDate: '2024-01-08',
+                priority: 'medium'
+            },
+            {
+                id: 205,
+                type: 'article',
+                category: 'soft-skills',
+                title: 'Leadership in Tech Teams',
+                provider: 'Tech Leadership',
+                duration: '15 min read',
+                level: 'All Levels',
+                rating: 4.6,
+                students: 7800,
+                description: 'Learn how to lead technical teams effectively in modern software development environments.',
+                skills: ['Leadership', 'Team Management', 'Communication', 'Tech Culture'],
+                price: 'Free',
+                url: '#',
+                progress: 0,
+                facultyRecommender: 'industry-experts',
+                facultyReason: 'Essential for career growth',
+                facultyNote: 'Leadership skills are increasingly important in tech roles. Start building them early.',
+                recommendedDate: '2024-01-05',
+                priority: 'low'
+            },
+            {
+                id: 206,
+                type: 'project',
+                category: 'programming',
+                title: 'Full-Stack E-commerce Platform',
+                provider: 'FullStack Academy',
+                duration: '60 hours',
+                level: 'Advanced',
+                rating: 4.9,
+                students: 5600,
+                description: 'Build a complete e-commerce platform with React, Node.js, and payment integration.',
+                skills: ['React', 'Node.js', 'MongoDB', 'Payment Integration', 'Authentication'],
+                price: '$149',
+                url: '#',
+                progress: 0,
+                facultyRecommender: 'dr-smith',
+                facultyReason: 'Comprehensive full-stack experience',
+                facultyNote: 'This project covers all aspects of modern web development. Perfect for your portfolio.',
+                recommendedDate: '2024-01-03',
+                priority: 'high'
+            }
+        ];
+
+        // Current filters
+        let currentFilters = {
+            search: '',
+            type: 'all',
+            category: ''
+        };
+
+        // AI Recommendation filters
+        let aiFilters = {
+            category: 'all'
+        };
+
+        // Faculty Recommendation filters
+        let facultyFilters = {
+            faculty: 'all'
+        };
+
+        // AI Recommendation Engine
+        class AIRecommendationEngine {
+            constructor(userProfile, resourcesData, aiRecommendations) {
+                this.userProfile = userProfile;
+                this.resourcesData = resourcesData;
+                this.aiRecommendations = aiRecommendations;
+            }
+
+            // Generate personalized recommendations
+            generateRecommendations() {
+                const recommendations = [...this.aiRecommendations];
+                
+                // Score each recommendation based on user profile
+                recommendations.forEach(rec => {
+                    rec.personalizedScore = this.calculatePersonalizedScore(rec);
+                });
+
+                // Sort by personalized score
+                recommendations.sort((a, b) => b.personalizedScore - a.personalizedScore);
+
+                return recommendations;
+            }
+
+            // Calculate personalized score for a resource
+            calculatePersonalizedScore(resource) {
+                let score = resource.aiScore || 0;
+
+                // Boost score based on user's target roles
+                if (this.matchesTargetRoles(resource)) {
+                    score += 15;
+                }
+
+                // Boost score based on current skills (skill gap analysis)
+                if (this.fillsSkillGap(resource)) {
+                    score += 20;
+                }
+
+                // Boost score based on learning goals
+                if (this.matchesLearningGoals(resource)) {
+                    score += 10;
+                }
+
+                // Boost score based on experience level match
+                if (this.matchesExperienceLevel(resource)) {
+                    score += 12;
+                }
+
+                // Boost score for free resources if user prefers
+                if (resource.price === 'Free') {
+                    score += 8;
+                }
+
+                return Math.min(100, score); // Cap at 100
+            }
+
+            // Check if resource matches target roles
+            matchesTargetRoles(resource) {
+                const targetSkills = this.getSkillsForTargetRoles();
+                return resource.skills.some(skill => 
+                    targetSkills.some(targetSkill => 
+                        skill.toLowerCase().includes(targetSkill.toLowerCase())
+                    )
+                );
+            }
+
+            // Check if resource fills skill gaps
+            fillsSkillGap(resource) {
+                const currentSkills = this.userProfile.currentSkills.map(s => s.toLowerCase());
+                return resource.skills.some(skill => 
+                    !currentSkills.some(currentSkill => 
+                        skill.toLowerCase().includes(currentSkill)
+                    )
+                );
+            }
+
+            // Check if resource matches learning goals
+            matchesLearningGoals(resource) {
+                const goals = this.userProfile.learningGoals.map(g => g.toLowerCase());
+                return goals.some(goal => 
+                    resource.title.toLowerCase().includes(goal) ||
+                    resource.description.toLowerCase().includes(goal) ||
+                    resource.skills.some(skill => 
+                        skill.toLowerCase().includes(goal)
+                    )
+                );
+            }
+
+            // Check if resource matches experience level
+            matchesExperienceLevel(resource) {
+                const userLevel = this.userProfile.experienceLevel;
+                const resourceLevel = resource.level.toLowerCase();
+                
+                if (userLevel === 'beginner' && resourceLevel === 'beginner') return true;
+                if (userLevel === 'intermediate' && (resourceLevel === 'intermediate' || resourceLevel === 'beginner')) return true;
+                if (userLevel === 'advanced' && resourceLevel !== 'beginner') return true;
+                
+                return false;
+            }
+
+            // Get skills needed for target roles
+            getSkillsForTargetRoles() {
+                const skillMap = {
+                    'Frontend Developer': ['React', 'JavaScript', 'CSS', 'HTML', 'TypeScript'],
+                    'Full-Stack Developer': ['React', 'Node.js', 'JavaScript', 'Database', 'API'],
+                    'Backend Developer': ['Node.js', 'Python', 'Database', 'API', 'Server'],
+                    'Data Scientist': ['Python', 'Machine Learning', 'Data Analysis', 'Statistics'],
+                    'UI/UX Designer': ['Figma', 'Design', 'User Research', 'Prototyping']
+                };
+
+                let skills = [];
+                this.userProfile.targetRoles.forEach(role => {
+                    if (skillMap[role]) {
+                        skills = [...skills, ...skillMap[role]];
+                    }
+                });
+
+                return [...new Set(skills)]; // Remove duplicates
+            }
+
+            // Generate AI insights
+            generateInsight() {
+                const topRecommendations = this.generateRecommendations().slice(0, 3);
+                const topSkills = topRecommendations.flatMap(rec => rec.skills);
+                const skillCounts = {};
+
+                topSkills.forEach(skill => {
+                    skillCounts[skill] = (skillCounts[skill] || 0) + 1;
+                });
+
+                const mostRecommendedSkill = Object.keys(skillCounts).reduce((a, b) => 
+                    skillCounts[a] > skillCounts[b] ? a : b
+                );
+
+                return `Based on your profile and recent internship applications, we recommend focusing on ${mostRecommendedSkill} skills. These are the most requested skills in your target positions.`;
+            }
+        }
+
+        // Initialize AI Engine
+        const aiEngine = new AIRecommendationEngine(userProfile, resourcesData, aiRecommendations);
+
+        // Render AI Recommendations
+        function renderAIRecommendations(filter = 'all') {
+            const recommendations = aiEngine.generateRecommendations();
+            const filteredRecommendations = filter === 'all' 
+                ? recommendations 
+                : recommendations.filter(rec => rec.aiCategory === filter);
+
+            const grid = document.getElementById('ai-recommendations-grid');
+            
+            if (filteredRecommendations.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full text-center py-8">
+                        <svg class="w-12 h-12 text-zinc-400 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                        </svg>
+                        <p class="text-zinc-600 dark:text-zinc-400">No recommendations found for this filter.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filteredRecommendations.slice(0, 6).map(rec => `
+                <div class="bg-white dark:bg-zinc-800 rounded-lg p-4 border border-zinc-200 dark:border-zinc-700 hover:shadow-md transition-all cursor-pointer" onclick="openResourceModal(${rec.id})">
+                    <div class="flex items-start justify-between mb-3">
+                        <div class="flex items-center gap-2">
+                            <span class="px-2 py-1 text-xs bg-primary/10 text-primary rounded-full">${rec.type.toUpperCase()}</span>
+                            <span class="px-2 py-1 text-xs bg-green-100 dark:bg-green-900/30 text-green-600 rounded-full">AI Score: ${rec.personalizedScore}%</span>
+                        </div>
+                        <div class="flex items-center gap-1">
+                            <svg class="w-4 h-4 text-yellow-500" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+                            </svg>
+                            <span class="text-sm font-medium text-zinc-900 dark:text-zinc-100">${rec.rating}</span>
+                        </div>
+                    </div>
+                    
+                    <h4 class="font-semibold text-zinc-900 dark:text-zinc-100 mb-1">${rec.title}</h4>
+                    <p class="text-sm text-primary font-medium mb-2">${rec.provider}</p>
+                    <p class="text-sm text-zinc-600 dark:text-zinc-400 mb-3 line-clamp-2">${rec.description}</p>
+                    
+                    <div class="flex flex-wrap gap-1 mb-3">
+                        ${rec.skills.slice(0, 2).map(skill => `
+                            <span class="px-2 py-1 text-xs bg-zinc-100 dark:bg-zinc-700 text-zinc-600 dark:text-zinc-400 rounded-full">${skill}</span>
+                        `).join('')}
+                        ${rec.skills.length > 2 ? `<span class="px-2 py-1 text-xs bg-zinc-100 dark:bg-zinc-700 text-zinc-600 dark:text-zinc-400 rounded-full">+${rec.skills.length - 2}</span>` : ''}
+                    </div>
+                    
+                    <div class="flex items-center justify-between">
+                        <div class="text-sm text-zinc-600 dark:text-zinc-400">
+                            <span class="font-medium">${rec.duration}</span> • ${rec.price}
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="px-2 py-1 text-xs bg-blue-100 dark:bg-blue-900/30 text-blue-600 rounded-full">${rec.aiReason}</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Update AI Insight
+        function updateAIInsight() {
+            const insight = aiEngine.generateInsight();
+            document.getElementById('ai-insight').textContent = insight;
+        }
+
+        // Faculty Recommendation Engine
+        class FacultyRecommendationEngine {
+            constructor(facultyData, facultyRecommendations) {
+                this.facultyData = facultyData;
+                this.facultyRecommendations = facultyRecommendations;
+            }
+
+            // Get recommendations by faculty member
+            getRecommendationsByFaculty(facultyId = 'all') {
+                if (facultyId === 'all') {
+                    return this.facultyRecommendations.sort((a, b) => {
+                        // Sort by priority first, then by date
+                        const priorityOrder = { 'high': 3, 'medium': 2, 'low': 1 };
+                        if (priorityOrder[a.priority] !== priorityOrder[b.priority]) {
+                            return priorityOrder[b.priority] - priorityOrder[a.priority];
+                        }
+                        return new Date(b.recommendedDate) - new Date(a.recommendedDate);
+                    });
+                }
+                
+                return this.facultyRecommendations
+                    .filter(rec => rec.facultyRecommender === facultyId)
+                    .sort((a, b) => new Date(b.recommendedDate) - new Date(a.recommendedDate));
+            }
+
+            // Get faculty insight
+            generateFacultyInsight(facultyId = 'dr-smith') {
+                const faculty = this.facultyData[facultyId];
+                const recommendations = this.getRecommendationsByFaculty(facultyId);
+                
+                if (recommendations.length === 0) return "No recent recommendations available.";
+                
+                const topRecommendation = recommendations[0];
+                return `"Based on current industry trends and your academic progress, I recommend focusing on ${topRecommendation.skills[0]} and related technologies. ${topRecommendation.facultyNote}" - ${faculty.name}, ${faculty.department}`;
+            }
+
+            // Get faculty profile
+            getFacultyProfile(facultyId) {
+                return this.facultyData[facultyId];
+            }
+        }
+
+        // Initialize Faculty Engine
+        const facultyEngine = new FacultyRecommendationEngine(facultyData, facultyRecommendations);
+
+        // Render Faculty Recommendations
+        function renderFacultyRecommendations(facultyId = 'all') {
+            const recommendations = facultyEngine.getRecommendationsByFaculty(facultyId);
+            const grid = document.getElementById('faculty-recommendations-grid');
+            
+            if (recommendations.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full text-center py-8">
+                        <svg class="w-12 h-12 text-zinc-400 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z"></path>
+                        </svg>
+                        <p class="text-zinc-600 dark:text-zinc-400">No faculty recommendations found for this filter.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = recommendations.slice(0, 6).map(rec => {
+                const faculty = facultyEngine.getFacultyProfile(rec.facultyRecommender);
+                const priorityColors = {
+                    'high': 'bg-red-100 dark:bg-red-900/30 text-red-600',
+                    'medium': 'bg-yellow-100 dark:bg-yellow-900/30 text-yellow-600',
+                    'low': 'bg-green-100 dark:bg-green-900/30 text-green-600'
+                };
+
+                return `
+                    <div class="bg-white dark:bg-zinc-800 rounded-lg p-4 border border-zinc-200 dark:border-zinc-700 hover:shadow-md transition-all cursor-pointer" onclick="openFacultyResourceModal(${rec.id})">
+                        <div class="flex items-start justify-between mb-3">
+                            <div class="flex items-center gap-2">
+                                <span class="px-2 py-1 text-xs bg-green-100 dark:bg-green-900/30 text-green-600 rounded-full">${rec.type.toUpperCase()}</span>
+                                <span class="px-2 py-1 text-xs ${priorityColors[rec.priority]} rounded-full">${rec.priority.toUpperCase()} PRIORITY</span>
+                            </div>
+                            <div class="flex items-center gap-1">
+                                <svg class="w-4 h-4 text-yellow-500" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+                                </svg>
+                                <span class="text-sm font-medium text-zinc-900 dark:text-zinc-100">${rec.rating}</span>
+                            </div>
+                        </div>
+                        
+                        <h4 class="font-semibold text-zinc-900 dark:text-zinc-100 mb-1">${rec.title}</h4>
+                        <p class="text-sm text-green-600 font-medium mb-2">${rec.provider}</p>
+                        <p class="text-sm text-zinc-600 dark:text-zinc-400 mb-3 line-clamp-2">${rec.description}</p>
+                        
+                        <div class="flex flex-wrap gap-1 mb-3">
+                            ${rec.skills.slice(0, 2).map(skill => `
+                                <span class="px-2 py-1 text-xs bg-zinc-100 dark:bg-zinc-700 text-zinc-600 dark:text-zinc-400 rounded-full">${skill}</span>
+                            `).join('')}
+                            ${rec.skills.length > 2 ? `<span class="px-2 py-1 text-xs bg-zinc-100 dark:bg-zinc-700 text-zinc-600 dark:text-zinc-400 rounded-full">+${rec.skills.length - 2}</span>` : ''}
+                        </div>
+                        
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="text-sm text-zinc-600 dark:text-zinc-400">
+                                <span class="font-medium">${rec.duration}</span> • ${rec.price}
+                            </div>
+                            <div class="text-xs text-zinc-500">
+                                ${new Date(rec.recommendedDate).toLocaleDateString()}
+                            </div>
+                        </div>
+                        
+                        <div class="border-t border-zinc-200 dark:border-zinc-700 pt-3">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="text-lg">${faculty.avatar}</span>
+                                <div class="flex-1">
+                                    <p class="text-xs font-medium text-zinc-900 dark:text-zinc-100">${faculty.name}</p>
+                                    <p class="text-xs text-zinc-500">${faculty.title}</p>
+                                </div>
+                            </div>
+                            <p class="text-xs text-zinc-600 dark:text-zinc-400 italic">"${rec.facultyReason}"</p>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Update Faculty Insight
+        function updateFacultyInsight(facultyId = 'dr-smith') {
+            const insight = facultyEngine.generateFacultyInsight(facultyId);
+            document.getElementById('faculty-insight').textContent = insight;
+        }
+
+        // Faculty Resource Modal
+        function openFacultyResourceModal(resourceId) {
+            const resource = facultyRecommendations.find(r => r.id === resourceId);
+            if (resource) {
+                const faculty = facultyEngine.getFacultyProfile(resource.facultyRecommender);
+                
+                document.getElementById('modal-category').textContent = resource.type.toUpperCase();
+                document.getElementById('modal-title').textContent = resource.title;
+                
+                document.getElementById('modal-content').innerHTML = `
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <h4 class="font-semibold text-zinc-900 dark:text-zinc-100 mb-2">Description</h4>
+                            <p class="text-zinc-600 dark:text-zinc-400 mb-4">${resource.description}</p>
+                            
+                            <h4 class="font-semibold text-zinc-900 dark:text-zinc-100 mb-2">Faculty Recommendation</h4>
+                            <div class="bg-green-50 dark:bg-green-900/20 rounded-lg p-4 mb-4">
+                                <div class="flex items-center gap-2 mb-2">
+                                    <span class="text-lg">${faculty.avatar}</span>
+                                    <div>
+                                        <p class="font-medium text-zinc-900 dark:text-zinc-100">${faculty.name}</p>
+                                        <p class="text-sm text-zinc-600 dark:text-zinc-400">${faculty.title}</p>
+                                    </div>
+                                </div>
+                                <p class="text-sm text-zinc-700 dark:text-zinc-300 italic">"${resource.facultyNote}"</p>
+                            </div>
+                            
+                            <h4 class="font-semibold text-zinc-900 dark:text-zinc-100 mb-2">Skills You'll Learn</h4>
+                            <div class="flex flex-wrap gap-2">
+                                ${resource.skills.map(skill => `
+                                    <span class="px-2 py-1 text-xs bg-primary/10 text-primary rounded-full">${skill}</span>
+                                `).join('')}
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="bg-zinc-50 dark:bg-zinc-700 rounded-lg p-4 mb-4">
+                                <h4 class="font-semibold text-zinc-900 dark:text-zinc-100 mb-3">Course Details</h4>
+                                <div class="space-y-2 text-sm">
+                                    <div class="flex justify-between">
+                                        <span class="text-zinc-600 dark:text-zinc-400">Provider:</span>
+                                        <span class="text-zinc-900 dark:text-zinc-100">${resource.provider}</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-zinc-600 dark:text-zinc-400">Duration:</span>
+                                        <span class="text-zinc-900 dark:text-zinc-100">${resource.duration}</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-zinc-600 dark:text-zinc-400">Level:</span>
+                                        <span class="text-zinc-900 dark:text-zinc-100">${resource.level}</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-zinc-600 dark:text-zinc-400">Price:</span>
+                                        <span class="text-zinc-900 dark:text-zinc-100">${resource.price}</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-zinc-600 dark:text-zinc-400">Rating:</span>
+                                        <span class="text-zinc-900 dark:text-zinc-100">${resource.rating}/5.0</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-zinc-600 dark:text-zinc-400">Students:</span>
+                                        <span class="text-zinc-900 dark:text-zinc-100">${resource.students.toLocaleString()}</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-zinc-600 dark:text-zinc-400">Recommended:</span>
+                                        <span class="text-zinc-900 dark:text-zinc-100">${new Date(resource.recommendedDate).toLocaleDateString()}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-blue-50 dark:bg-blue-900/20 rounded-lg p-4">
+                                <h4 class="font-semibold text-zinc-900 dark:text-zinc-100 mb-2">Faculty Expertise</h4>
+                                <div class="space-y-1">
+                                    ${faculty.expertise.map(skill => `
+                                        <span class="inline-block px-2 py-1 text-xs bg-blue-100 dark:bg-blue-900/30 text-blue-600 rounded-full mr-1 mb-1">${skill}</span>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                document.getElementById('resource-modal').classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        // Theme Toggle Functionality
+        const themeToggle = document.getElementById('theme-toggle');
+        const sunIcon = document.getElementById('sun-icon');
+        const moonIcon = document.getElementById('moon-icon');
+        const html = document.documentElement;
+
+        // Check for saved theme preference or default to dark
+        const currentTheme = localStorage.getItem('theme') || 'dark';
+
+        function setTheme(theme) {
+            if (theme === 'light') {
+                html.classList.remove('dark');
+                html.classList.add('light');
+                sunIcon.classList.remove('hidden');
+                moonIcon.classList.add('hidden');
+                localStorage.setItem('theme', 'light');
+            } else {
+                html.classList.remove('light');
+                html.classList.add('dark');
+                sunIcon.classList.add('hidden');
+                moonIcon.classList.remove('hidden');
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        // Initialize theme
+        setTheme(currentTheme);
+
+        // Theme toggle event listener
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = html.classList.contains('dark') ? 'dark' : 'light';
+            setTheme(currentTheme === 'dark' ? 'light' : 'dark');
+        });
+
+        // Sidebar toggle functionality
+        const sidebar = document.getElementById('sidebar');
+        const sidebarToggle = document.getElementById('sidebar-toggle');
+        const mobileSidebarToggle = document.getElementById('mobile-sidebar-toggle');
+
+        function toggleSidebar() {
+            sidebar.classList.toggle('closed');
+        }
+
+        if (sidebarToggle) {
+            sidebarToggle.addEventListener('click', toggleSidebar);
+        }
+
+        if (mobileSidebarToggle) {
+            mobileSidebarToggle.addEventListener('click', toggleSidebar);
+        }
+
+        // Load user profile data
+        function loadUserProfile() {
+            const profileData = localStorage.getItem('studentProfile');
+            if (profileData) {
+                const profile = JSON.parse(profileData);
+                const userName = `${profile.firstName} ${profile.lastName}`;
+                const userUniversity = profile.university || 'University Student';
+                
+                document.getElementById('user-name').textContent = userName;
+                document.getElementById('user-university').textContent = userUniversity;
+            }
+        }
+
+        // Initialize user profile
+        loadUserProfile();
+
+        // Mouse tracking for background animations
+        let mouseX = 0;
+        let mouseY = 0;
+        let isMouseMoving = false;
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            isMouseMoving = true;
+        });
+
+        document.addEventListener('mouseleave', () => {
+            isMouseMoving = false;
+        });
+
+        // Animate mouse followers
+        function animateMouseFollowers() {
+            const followers = [
+                { element: document.getElementById('mouse-follower-1'), offsetX: 0, offsetY: 0, speed: 0.05 },
+                { element: document.getElementById('mouse-follower-2'), offsetX: 50, offsetY: 30, speed: 0.03 },
+                { element: document.getElementById('mouse-follower-3'), offsetX: -30, offsetY: -50, speed: 0.08 }
+            ];
+
+            followers.forEach(follower => {
+                if (follower.element && isMouseMoving) {
+                    const targetX = mouseX - follower.element.offsetWidth / 2 + follower.offsetX;
+                    const targetY = mouseY - follower.element.offsetHeight / 2 + follower.offsetY;
+
+                    const currentX = parseFloat(follower.element.style.left) || 0;
+                    const currentY = parseFloat(follower.element.style.top) || 0;
+
+                    const newX = currentX + (targetX - currentX) * follower.speed;
+                    const newY = currentY + (targetY - currentY) * follower.speed;
+
+                    follower.element.style.left = newX + 'px';
+                    follower.element.style.top = newY + 'px';
+                }
+            });
+
+            requestAnimationFrame(animateMouseFollowers);
+        }
+
+        // Start mouse follower animation
+        animateMouseFollowers();
+
+        // Filter and render resources
+        function applyFilters() {
+            let filteredResources = resourcesData.filter(resource => {
+                // Search filter
+                if (currentFilters.search) {
+                    const searchLower = currentFilters.search.toLowerCase();
+                    const matchesSearch = 
+                        resource.title.toLowerCase().includes(searchLower) ||
+                        resource.provider.toLowerCase().includes(searchLower) ||
+                        resource.skills.some(skill => skill.toLowerCase().includes(searchLower)) ||
+                        resource.description.toLowerCase().includes(searchLower);
+                    
+                    if (!matchesSearch) return false;
+                }
+
+                // Type filter
+                if (currentFilters.type !== 'all' && resource.type !== currentFilters.type) {
+                    return false;
+                }
+
+                // Category filter
+                if (currentFilters.category && resource.category !== currentFilters.category) {
+                    return false;
+                }
+
+                return true;
+            });
+
+            renderResources(filteredResources);
+        }
+
+        // Render resources
+        function renderResources(resources) {
+            const grid = document.getElementById('resources-grid');
+            
+            if (resources.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full text-center py-12">
+                        <svg class="w-16 h-16 text-zinc-400 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                        <h3 class="text-lg font-semibold text-zinc-900 dark:text-zinc-100 mb-2">No resources found</h3>
+                        <p class="text-zinc-600 dark:text-zinc-400">Try adjusting your search criteria</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = resources.map(resource => `
+                <div class="resource-card bg-card-background border border-card-border rounded-xl p-6 hover:shadow-lg transition-all card-entrance">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="flex-1">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="px-2 py-1 text-xs bg-primary/10 text-primary rounded-full">${resource.type.toUpperCase()}</span>
+                                <span class="px-2 py-1 text-xs bg-zinc-100 dark:bg-zinc-700 text-zinc-600 dark:text-zinc-400 rounded-full">${resource.level}</span>
+                            </div>
+                            <h3 class="text-lg font-semibold text-zinc-900 dark:text-zinc-100 mb-1">${resource.title}</h3>
+                            <p class="text-sm text-primary font-medium mb-2">${resource.provider}</p>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-lg font-semibold text-zinc-900 dark:text-zinc-100">${resource.price}</div>
+                            <div class="text-xs text-zinc-500">${resource.duration}</div>
+                        </div>
+                    </div>
+
+                    <p class="text-sm text-zinc-600 dark:text-zinc-400 mb-4 line-clamp-3">${resource.description}</p>
+
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        ${resource.skills.slice(0, 3).map(skill => `
+                            <span class="px-2 py-1 text-xs bg-zinc-100 dark:bg-zinc-700 text-zinc-600 dark:text-zinc-400 rounded-full">${skill}</span>
+                        `).join('')}
+                        ${resource.skills.length > 3 ? `<span class="px-2 py-1 text-xs bg-zinc-100 dark:bg-zinc-700 text-zinc-600 dark:text-zinc-400 rounded-full">+${resource.skills.length - 3}</span>` : ''}
+                    </div>
+
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-2 text-sm text-zinc-600 dark:text-zinc-400">
+                            <svg class="w-4 h-4 text-yellow-500" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+                            </svg>
+                            <span>${resource.rating}</span>
+                            <span>•</span>
+                            <span>${resource.students.toLocaleString()} students</span>
+                        </div>
+                        <button class="start-resource-btn px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors btn-animated" onclick="openResourceModal(${resource.id})">
+                            ${resource.progress > 0 ? 'Continue' : 'Start'}
+                        </button>
+                    </div>
+
+                    ${resource.progress > 0 ? `
+                        <div class="mt-4">
+                            <div class="flex justify-between text-sm text-zinc-600 dark:text-zinc-400 mb-1">
+                                <span>Progress</span>
+                                <span>${resource.progress}%</span>
+                            </div>
+                            <div class="w-full bg-zinc-200 dark:bg-zinc-700 rounded-full h-2">
+                                <div class="progress-bar bg-primary h-2 rounded-full" style="width: ${resource.progress}%"></div>
+                            </div>
+                        </div>
+                    ` : ''}
+                </div>
+            `).join('');
+        }
+
+        // Event listeners
+        document.getElementById('search-input').addEventListener('input', (e) => {
+            currentFilters.search = e.target.value;
+            applyFilters();
+        });
+
+        // Tab filters
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', (e) => {
+                document.querySelectorAll('.tab').forEach(t => {
+                    t.classList.remove('active', 'bg-gradient-button', 'text-white');
+                    t.classList.add('bg-zinc-200', 'dark:bg-zinc-700', 'text-zinc-700', 'dark:text-zinc-300');
+                });
+                
+                e.target.classList.add('active', 'bg-gradient-button', 'text-white');
+                e.target.classList.remove('bg-zinc-200', 'dark:bg-zinc-700', 'text-zinc-700', 'dark:text-zinc-300');
+                
+                currentFilters.type = e.target.dataset.type;
+                applyFilters();
+            });
+        });
+
+        // Category filters
+        document.querySelectorAll('.category-badge').forEach(badge => {
+            badge.addEventListener('click', (e) => {
+                e.target.classList.toggle('ring-2');
+                e.target.classList.toggle('ring-primary');
+                
+                if (currentFilters.category === e.target.dataset.category) {
+                    currentFilters.category = '';
+                } else {
+                    currentFilters.category = e.target.dataset.category;
+                }
+                applyFilters();
+            });
+        });
+
+        // Resource modal functions
+        function openResourceModal(resourceId) {
+            const resource = resourcesData.find(r => r.id === resourceId);
+            if (resource) {
+                document.getElementById('modal-category').textContent = resource.type.toUpperCase();
+                document.getElementById('modal-title').textContent = resource.title;
+                
+                document.getElementById('modal-content').innerHTML = `
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <h4 class="font-semibold text-zinc-900 dark:text-zinc-100 mb-2">Description</h4>
+                            <p class="text-zinc-600 dark:text-zinc-400 mb-4">${resource.description}</p>
+                            
+                            <h4 class="font-semibold text-zinc-900 dark:text-zinc-100 mb-2">Skills You'll Learn</h4>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                ${resource.skills.map(skill => `
+                                    <span class="px-2 py-1 text-xs bg-primary/10 text-primary rounded-full">${skill}</span>
+                                `).join('')}
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="bg-zinc-50 dark:bg-zinc-700 rounded-lg p-4">
+                                <h4 class="font-semibold text-zinc-900 dark:text-zinc-100 mb-3">Course Details</h4>
+                                <div class="space-y-2 text-sm">
+                                    <div class="flex justify-between">
+                                        <span class="text-zinc-600 dark:text-zinc-400">Provider:</span>
+                                        <span class="text-zinc-900 dark:text-zinc-100">${resource.provider}</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-zinc-600 dark:text-zinc-400">Duration:</span>
+                                        <span class="text-zinc-900 dark:text-zinc-100">${resource.duration}</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-zinc-600 dark:text-zinc-400">Level:</span>
+                                        <span class="text-zinc-900 dark:text-zinc-100">${resource.level}</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-zinc-600 dark:text-zinc-400">Price:</span>
+                                        <span class="text-zinc-900 dark:text-zinc-100">${resource.price}</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-zinc-600 dark:text-zinc-400">Rating:</span>
+                                        <span class="text-zinc-900 dark:text-zinc-100">${resource.rating}/5.0</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-zinc-600 dark:text-zinc-400">Students:</span>
+                                        <span class="text-zinc-900 dark:text-zinc-100">${resource.students.toLocaleString()}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                document.getElementById('resource-modal').classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function closeResourceModal() {
+            document.getElementById('resource-modal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Modal event listeners
+        document.getElementById('close-resource-modal').addEventListener('click', closeResourceModal);
+        document.getElementById('cancel-resource').addEventListener('click', closeResourceModal);
+        document.getElementById('start-resource').addEventListener('click', () => {
+            // Simulate starting a resource
+            const startBtn = document.getElementById('start-resource');
+            const originalText = startBtn.textContent;
+            startBtn.textContent = 'Starting...';
+            startBtn.disabled = true;
+            
+            setTimeout(() => {
+                startBtn.textContent = 'Started!';
+                setTimeout(() => {
+                    closeResourceModal();
+                    startBtn.textContent = originalText;
+                    startBtn.disabled = false;
+                }, 1500);
+            }, 1000);
+        });
+
+        // AI Recommendation Event Listeners
+        document.querySelectorAll('.ai-filter-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                document.querySelectorAll('.ai-filter-btn').forEach(b => {
+                    b.classList.remove('active', 'bg-primary', 'text-white');
+                    b.classList.add('bg-zinc-200', 'dark:bg-zinc-700', 'text-zinc-700', 'dark:text-zinc-300');
+                });
+                
+                e.target.classList.add('active', 'bg-primary', 'text-white');
+                e.target.classList.remove('bg-zinc-200', 'dark:bg-zinc-700', 'text-zinc-700', 'dark:text-zinc-300');
+                
+                aiFilters.category = e.target.dataset.filter;
+                renderAIRecommendations(aiFilters.category);
+            });
+        });
+
+        // Refresh AI Recommendations
+        document.getElementById('refresh-ai-recommendations').addEventListener('click', () => {
+            const btn = document.getElementById('refresh-ai-recommendations');
+            const originalHTML = btn.innerHTML;
+            
+            btn.innerHTML = '<div class="spinner"></div>';
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                renderAIRecommendations(aiFilters.category);
+                updateAIInsight();
+                btn.innerHTML = originalHTML;
+                btn.disabled = false;
+            }, 1500);
+        });
+
+        // AI Settings Modal (placeholder)
+        document.getElementById('ai-settings').addEventListener('click', () => {
+            alert('AI Settings: Customize your learning preferences, target roles, and recommendation priorities.');
+        });
+
+        // Faculty Recommendation Event Listeners
+        document.querySelectorAll('.faculty-filter-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                document.querySelectorAll('.faculty-filter-btn').forEach(b => {
+                    b.classList.remove('active', 'bg-green-600', 'text-white');
+                    b.classList.add('bg-zinc-200', 'dark:bg-zinc-700', 'text-zinc-700', 'dark:text-zinc-300');
+                });
+                
+                e.target.classList.add('active', 'bg-green-600', 'text-white');
+                e.target.classList.remove('bg-zinc-200', 'dark:bg-zinc-700', 'text-zinc-700', 'dark:text-zinc-300');
+                
+                facultyFilters.faculty = e.target.dataset.faculty;
+                renderFacultyRecommendations(facultyFilters.faculty);
+                updateFacultyInsight(facultyFilters.faculty === 'all' ? 'dr-smith' : facultyFilters.faculty);
+            });
+        });
+
+        // View All Faculty Recommendations
+        document.getElementById('view-all-faculty').addEventListener('click', () => {
+            alert('View All Faculty Recommendations: This would open a comprehensive view of all faculty recommendations with advanced filtering options.');
+        });
+
+        // Faculty Filter Toggle
+        document.getElementById('faculty-filter-toggle').addEventListener('click', () => {
+            const filterContainer = document.querySelector('.faculty-filter-btn').parentElement;
+            filterContainer.classList.toggle('hidden');
+        });
+
+        // Initialize
+        renderResources(resourcesData);
+        renderAIRecommendations();
+        updateAIInsight();
+        renderFacultyRecommendations();
+        updateFacultyInsight();
+
+        // Add scroll-triggered animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationPlayState = 'running';
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for scroll animations
+        document.addEventListener('DOMContentLoaded', () => {
+            const animatedElements = document.querySelectorAll('.fade-in, .card-entrance');
+            animatedElements.forEach(el => {
+                observer.observe(el);
+            });
+        });
+
+        // Add click ripple effect to buttons
+        function createRipple(event) {
+            const button = event.currentTarget;
+            const circle = document.createElement('span');
+            const diameter = Math.max(button.clientWidth, button.clientHeight);
+            const radius = diameter / 2;
+
+            circle.style.width = circle.style.height = `${diameter}px`;
+            circle.style.left = `${event.clientX - button.offsetLeft - radius}px`;
+            circle.style.top = `${event.clientY - button.offsetTop - radius}px`;
+            circle.classList.add('ripple');
+
+            const ripple = button.getElementsByClassName('ripple')[0];
+            if (ripple) {
+                ripple.remove();
+            }
+
+            button.appendChild(circle);
+        }
+
+        // Add ripple effect to all buttons
+        document.addEventListener('DOMContentLoaded', () => {
+            const buttons = document.querySelectorAll('button, a');
+            buttons.forEach(button => {
+                button.addEventListener('click', createRipple);
+            });
+        });
+
+        // Add relative positioning to buttons for ripple effect
+        document.addEventListener('DOMContentLoaded', () => {
+            const buttons = document.querySelectorAll('button');
+            buttons.forEach(button => {
+                if (getComputedStyle(button).position === 'static') {
+                    button.style.position = 'relative';
+                    button.style.overflow = 'hidden';
+                }
+            });
+        });
+
+        // Add CSS for ripple effect
+        const rippleStyle = document.createElement('style');
+        rippleStyle.textContent = `
+      .ripple {
+        position: absolute;
+        border-radius: 50%;
+        background-color: rgba(255, 255, 255, 0.3);
+        transform: scale(0);
+        animation: ripple-animation 0.6s linear;
+        pointer-events: none;
+      }
+      
+      @keyframes ripple-animation {
+        to {
+          transform: scale(4);
+          opacity: 0;
+        }
+      }
+    `;
+        document.head.appendChild(rippleStyle);
+    </script>
+</body>
+
+</html>

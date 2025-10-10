@@ -1,12 +1,13 @@
 <!DOCTYPE html>
-<html class="dark" lang="en"><head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>AcadX - Student Landing Page</title>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - AcadX</title>
+    <link crossorigin="" href="https://fonts.gstatic.com/" rel="preconnect" />
+    <link as="style" href="https://fonts.googleapis.com/css2?display=swap&amp;family=Space+Grotesk:wght@400;500;700"
+        onload="this.rel='stylesheet'" rel="stylesheet" />
 <script src="https://cdn.tailwindcss.com?plugins=container-queries"></script>
 <script>
       tailwind.config = {
@@ -14,123 +15,878 @@
         theme: {
           extend: {
             colors: {
-              "primary": "#137fec",
+                        'acadx-dark-blue': '#1a1b26',
+                        'acadx-purple': '#6c5cf6',
+                        'acadx-light-purple': '#a29bfe',
+                        'acadx-gradient-start': '#6c5cf6',
+                        'acadx-gradient-end': '#a29bfe',
+                        'card-background': '#2d2e3b',
+                        'card-border': '#4a4b5d',
+                        "primary": "#6c5cf6",
               "background-light": "#f6f7f8",
-              "background-dark": "#101922",
+                        "background-dark": "#1a1b26",
             },
             fontFamily: {
-              "display": ["Space Grotesk"]
-            },
-            borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
-          },
-        },
+                        "display": ["Space Grotesk", "sans-serif"]
+                    },
+                    backgroundImage: {
+                        'gradient-main': 'linear-gradient(135deg, #1a1b26, #2d2e3b)',
+                        'gradient-button': 'linear-gradient(90deg, #6c5cf6, #a29bfe)',
+                    }
+                }
+            }
       }
     </script>
 <style>
-      .material-symbols-outlined {
-        font-variation-settings:
-        'FILL' 1,
-        'wght' 400,
-        'GRAD' 0,
-        'opsz' 24
+        /* Base animations and transitions */
+        .card-container {
+            perspective: 1000px;
+        }
+
+        .card {
+            transition: transform 0.5s, box-shadow 0.5s;
+            transform-style: preserve-3d;
+        }
+
+        /* Fade in animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        .fade-in-delay-1 {
+            animation-delay: 0.2s;
+        }
+
+        .fade-in-delay-2 {
+            animation-delay: 0.4s;
+        }
+
+        .fade-in-delay-3 {
+            animation-delay: 0.6s;
+        }
+
+        /* Button hover animations */
+        .btn-animated {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .btn-animated::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-animated:hover::before {
+            left: 100%;
+        }
+
+        /* Floating animation for header */
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        /* Pulse animation for logo */
+        .pulse-glow {
+            animation: pulseGlow 2s ease-in-out infinite alternate;
+        }
+
+        /* Gradient text animation */
+        .gradient-text {
+            background: linear-gradient(-45deg, #6c5cf6, #a29bfe, #c084fc, #6c5cf6);
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 3s ease infinite;
+        }
+
+        /* Card entrance animations */
+        .card-entrance {
+            opacity: 0;
+            transform: translateY(50px) scale(0.9);
+            animation: cardEntrance 0.6s ease-out forwards;
+        }
+
+        .card-entrance:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .card-entrance:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .card-entrance:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        .card-entrance:nth-child(4) {
+            animation-delay: 0.4s;
+        }
+
+        /* Keyframe animations */
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes floating {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes pulseGlow {
+            0% {
+                filter: drop-shadow(0 0 5px rgba(108, 92, 246, 0.3));
+            }
+
+            100% {
+                filter: drop-shadow(0 0 20px rgba(108, 92, 246, 0.6));
+            }
+        }
+
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        @keyframes cardEntrance {
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Enhanced blob animations */
+        @keyframes move-blob-1 {
+
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1) rotate(0deg);
+                opacity: 0.7;
+            }
+
+            25% {
+                transform: translate(40vw, 20vh) scale(1.2) rotate(90deg);
+                opacity: 0.9;
+            }
+
+            50% {
+                transform: translate(60vw, 80vh) scale(0.8) rotate(180deg);
+                opacity: 0.5;
+            }
+
+            75% {
+                transform: translate(10vw, 60vh) scale(1.1) rotate(270deg);
+                opacity: 0.8;
+            }
+        }
+
+        @keyframes move-blob-2 {
+
+            0%,
+            100% {
+                transform: translate(80vw, 20vh) scale(1) rotate(0deg);
+                opacity: 0.6;
+            }
+
+            25% {
+                transform: translate(50vw, 50vh) scale(1.3) rotate(-90deg);
+                opacity: 0.8;
+            }
+
+            50% {
+                transform: translate(20vw, 70vh) scale(0.9) rotate(-180deg);
+                opacity: 0.4;
+            }
+
+            75% {
+                transform: translate(90vw, 40vh) scale(1.2) rotate(-270deg);
+                opacity: 0.7;
+            }
+        }
+
+        @keyframes move-blob-3 {
+
+            0%,
+            100% {
+                transform: translate(30vw, 70vh) scale(1) rotate(0deg);
+                opacity: 0.5;
+            }
+
+            25% {
+                transform: translate(70vw, 10vh) scale(0.8) rotate(45deg);
+                opacity: 0.7;
+            }
+
+            50% {
+                transform: translate(10vw, 10vh) scale(1.2) rotate(90deg);
+                opacity: 0.9;
+            }
+
+            75% {
+                transform: translate(50vw, 90vh) scale(1.1) rotate(135deg);
+                opacity: 0.6;
+            }
+        }
+
+        /* Enhanced blob styles */
+        .animate-blob-1 {
+            width: 40vw;
+            height: 40vw;
+            min-width: 300px;
+            min-height: 300px;
+            animation: move-blob-1 20s infinite ease-in-out;
+            filter: blur(40px);
+        }
+
+        .animate-blob-2 {
+            width: 30vw;
+            height: 30vw;
+            min-width: 200px;
+            min-height: 200px;
+            animation: move-blob-2 25s infinite ease-in-out;
+            filter: blur(35px);
+        }
+
+        .animate-blob-3 {
+            width: 35vw;
+            height: 35vw;
+            min-width: 250px;
+            min-height: 250px;
+            animation: move-blob-3 18s infinite ease-in-out;
+            filter: blur(45px);
+        }
+
+        /* Mouse-controlled background elements */
+        .mouse-follower {
+            position: fixed;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1;
+            transition: all 0.1s ease-out;
+        }
+
+        .mouse-follower-1 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(108, 92, 246, 0.15) 0%, transparent 70%);
+            filter: blur(60px);
+        }
+
+        .mouse-follower-2 {
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(162, 155, 254, 0.1) 0%, transparent 70%);
+            filter: blur(40px);
+        }
+
+        .mouse-follower-3 {
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(192, 132, 252, 0.2) 0%, transparent 70%);
+            filter: blur(30px);
+        }
+
+        /* Theme toggle button */
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(108, 92, 246, 0.1);
+            border: 1px solid rgba(108, 92, 246, 0.2);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .theme-toggle:hover {
+            background: rgba(108, 92, 246, 0.2);
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(108, 92, 246, 0.3);
+        }
+
+        .theme-toggle svg {
+            transition: all 0.3s ease;
+        }
+
+        /* Light theme styles */
+        .light .mouse-follower-1 {
+            background: radial-gradient(circle, rgba(108, 92, 246, 0.08) 0%, transparent 70%);
+        }
+
+        .light .mouse-follower-2 {
+            background: radial-gradient(circle, rgba(162, 155, 254, 0.06) 0%, transparent 70%);
+        }
+
+        .light .mouse-follower-3 {
+            background: radial-gradient(circle, rgba(192, 132, 252, 0.1) 0%, transparent 70%);
+        }
+
+        /* Light theme background blobs */
+        .light #blob {
+            background: rgba(108, 92, 246, 0.1) !important;
+        }
+
+        .light #blob2 {
+            background: rgba(162, 155, 254, 0.08) !important;
+        }
+
+        .light #blob3 {
+            background: rgba(192, 132, 252, 0.12) !important;
+        }
+
+        /* Light theme text colors */
+        .light .text-acadx-light-purple {
+            color: #6b7280 !important;
+        }
+
+        .light .text-zinc-600 {
+            color: #6b7280 !important;
+        }
+
+        .light .text-zinc-400 {
+            color: #9ca3af !important;
+        }
+
+        /* Light theme card backgrounds */
+        .light .bg-card-background {
+            background-color: #ffffff !important;
+            border-color: #e5e7eb !important;
+        }
+
+        /* Light theme navbar */
+        .light .border-zinc-200\/50 {
+            border-color: rgba(229, 231, 235, 0.5) !important;
+        }
+
+        /* Light theme footer */
+        .light .bg-zinc-50 {
+            background-color: #f9fafb !important;
+        }
+
+        .light .border-zinc-200 {
+            border-color: #e5e7eb !important;
+        }
+
+        /* Responsive animations */
+        @media (max-width: 768px) {
+            .fade-in {
+                animation-duration: 0.6s;
+            }
+
+            .card-entrance {
+                animation-duration: 0.4s;
+            }
       }
     </style>
 </head>
-<body class="bg-background-light dark:bg-background-dark font-display text-gray-800 dark:text-gray-200">
-<div class="flex flex-col min-h-screen">
-<header class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-sm border-b border-gray-200 dark:border-gray-800">
-<nav class="container mx-auto px-6 py-4 flex items-center justify-between">
-<a class="flex items-center gap-3" href="#">
-<svg class="h-8 w-8 text-primary" fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-<path d="M44 11.2727C44 14.0109 39.8386 16.3957 33.69 17.6364C39.8386 18.877 44 21.2618 44 24C44 26.7382 39.8386 29.123 33.69 30.3636C39.8386 31.6043 44 33.9891 44 36.7273C44 40.7439 35.0457 44 24 44C12.9543 44 4 40.7439 4 36.7273C4 33.9891 8.16144 31.6043 14.31 30.3636C8.16144 29.123 4 26.7382 4 24C4 21.2618 8.16144 18.877 14.31 17.6364C8.16144 16.3957 4 14.0109 4 11.2727C4 7.25611 12.9543 4 24 4C35.0457 4 44 7.25611 44 11.2727Z" fill="currentColor"></path>
+
+<body class="bg-background-light dark:bg-background-dark font-display text-zinc-900 dark:text-zinc-100">
+    <!-- Theme Toggle Button -->
+    <button id="theme-toggle" class="theme-toggle">
+        <svg id="sun-icon" class="w-5 h-5 text-white hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z">
+            </path>
+        </svg>
+        <svg id="moon-icon" class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z">
+            </path>
 </svg>
-<h2 class="text-xl font-bold text-gray-900 dark:text-white">AcadX</h2>
-</a>
-<div class="hidden md:flex items-center gap-8">
-<a class="text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary transition-colors" href="#">Home</a>
-<a class="text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary transition-colors" href="#">Internships</a>
-<a class="text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary transition-colors" href="#">Connections</a>
-<a class="text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary transition-colors" href="#">Resources</a>
+    </button>
+
+    <!-- Background Animation Blobs -->
+    <div class="fixed inset-0 z-0 overflow-hidden" id="blob-container">
+        <div class="absolute bg-primary/20 dark:bg-primary/30 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob-1"
+            id="blob"></div>
+        <div class="absolute bg-primary/20 dark:bg-primary/30 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob-2"
+            id="blob2" style="animation-delay: 2s;"></div>
+        <div class="absolute bg-primary/20 dark:bg-primary/30 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob-3"
+            id="blob3" style="animation-delay: 4s;"></div>
 </div>
-<div class="flex items-center gap-4">
-<a class="px-5 py-2.5 rounded-lg text-sm font-semibold bg-primary/20 dark:bg-primary/20 hover:bg-primary/30 dark:hover:bg-primary/30 text-primary" href="#">Log In</a>
-<a class="px-5 py-2.5 rounded-lg text-sm font-semibold bg-primary text-white hover:opacity-90 transition-opacity" href="#">Get Started</a>
+
+    <!-- Mouse-Controlled Background Elements -->
+    <div class="mouse-follower mouse-follower-1" id="mouse-follower-1"></div>
+    <div class="mouse-follower mouse-follower-2" id="mouse-follower-2"></div>
+    <div class="mouse-follower mouse-follower-3" id="mouse-follower-3"></div>
+
+    <!-- Navbar -->
+    <div class="relative z-10 flex min-h-screen flex-col">
+        <header class="w-full px-4 sm:px-6 lg:px-8">
+            <div
+                class="container mx-auto flex items-center justify-between border-b border-zinc-200/50 dark:border-zinc-800/50 py-4">
+                <div class="flex items-center gap-3">
+                    <svg class="h-8 w-8 text-primary pulse-glow floating" fill="none" stroke="currentColor"
+                        viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 14l9-5-9-5-9 5 9 5z"></path>
+                        <path
+                            d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-5.998 12.078 12.078 0 01.665-6.479L12 14z">
+                        </path>
+                        <path
+                            d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-5.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222 4 2.222V20M12 14L8 12l4-2.222L16 12l-4 2z"
+                            stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+                    </svg>
+                    <h2 class="text-xl font-bold text-zinc-900 dark:text-zinc-100 gradient-text">AcadX</h2>
 </div>
+                <nav class="hidden md:flex items-center gap-6">
+                    <a class="text-sm font-medium text-zinc-600 dark:text-zinc-400 hover:text-primary dark:hover:text-primary transition-colors"
+                        href="landing_page.html">Home</a>
+                    <a class="text-sm font-medium text-zinc-600 dark:text-zinc-400 hover:text-primary dark:hover:text-primary transition-colors"
+                        href="#">About</a>
+                    <a class="text-sm font-medium text-zinc-600 dark:text-zinc-400 hover:text-primary dark:hover:text-primary transition-colors"
+                        href="#">Contact</a>
 </nav>
+                <div class="flex items-center gap-2">
+                    <button
+                        class="px-4 py-2 text-sm font-bold text-primary dark:text-primary hover:bg-primary/10 dark:hover:bg-primary/20 rounded-lg transition-colors btn-animated">
+                        Login
+                    </button>
+                    <button
+                        class="px-4 py-2 text-sm font-bold bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors btn-animated">
+                        Get Started
+                    </button>
+                </div>
+            </div>
 </header>
-<main class="flex-grow">
-<section class="relative py-20 md:py-32">
-<div class="absolute inset-0 bg-cover bg-center" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCf88Za_LLcCqNCNgVT4uYerGfXwVvesjbB1wKUeImf1jGju5I-tm5Tl4FLY-VvbrUeHmdq4GA7-NvE0nRz4kpJGSjDjqiKl_96LllkXPhDBrdX2v_OCnIMGMeFpAodMMIP-NOGpT7u77O_ihB2lFjhGu4l288JmKjXrHrj9PzsCmb44_KvUfgg2Vj2wY2A9xM2SJ5Tx8oDUuF6jioxj8F_6IZetAVevN6FyHao4LSbMSF1UI_YXtn80eDnHEyrLILrR4xCMtDaHvQ");'></div>
-<div class="absolute inset-0 bg-background-light/50 dark:bg-background-dark/80 backdrop-blur-sm"></div>
-<div class="container mx-auto px-6 relative text-center">
-<div class="max-w-3xl mx-auto flex flex-col items-center gap-6">
-<h1 class="text-4xl md:text-6xl font-bold text-gray-900 dark:text-white leading-tight">
-                Unlock Your Potential with AcadX Internships
-              </h1>
-<p class="text-lg md:text-xl text-gray-700 dark:text-gray-300">
-                Connect with top companies and faculty to gain real-world experience and advance your career.
+        <!-- Main Content -->
+        <main class="flex-1 py-16 sm:py-24 lg:py-32">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Hero Section -->
+                <div class="text-center mb-16">
+                    <div
+                        class="inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-primary text-white mb-6 pulse-glow">
+                        <!-- Graduation Cap Icon -->
+                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="text-white">
+                            <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                            <path d="M6 12v5c3 3 9 3 12 0v-5" />
+                        </svg>
+                    </div>
+                    <!-- CTA Section -->
+                <div class="text-center">
+                    <h2 class="text-3xl font-bold mb-4 fade-in">Ready to Start Your Journey?</h2>
+                    <p class="text-lg text-acadx-light-purple fade-in fade-in-delay-1 max-w-2xl mx-auto mb-8">
+                        Unlock your potential with our comprehensive internship platform. Find opportunities, build
+                        skills, and launch your career.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center items-center fade-in fade-in-delay-2">
+                        <button
+                            class="px-8 py-4 text-lg font-bold bg-gradient-button text-white rounded-lg hover:opacity-90 transition-opacity btn-animated"
+                            onclick="window.location.href='profile_creation.html'">
+                            Get Started Free
+                        </button>
+                        <button
+                            class="px-8 py-4 text-lg font-bold text-primary border border-primary rounded-lg hover:bg-primary/10 transition-colors btn-animated">
+                            Login to Your Account
+                        </button>
+</div>
+</div>
+                    
+                </div>
+                
+
+                <!-- Features Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+                    <!-- Feature 1: Internship Matching -->
+                    <div
+                        class="card card-entrance bg-card-background border border-card-border rounded-xl p-6 text-center shadow-lg transform hover:scale-105 transition-transform duration-300">
+                        <div class="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center mb-4 mx-auto">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" class="text-acadx-light-purple">
+                                <circle cx="12" cy="12" r="3" />
+                                <path d="M12 1v6m0 6v6m11-7h-6m-6 0H1" />
+                                <circle cx="12" cy="12" r="10" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">Smart Matching</h3>
+                        <p class="text-acadx-light-purple text-sm">
+                            AI-powered algorithm matches you with internships based on your skills, interests, and
+                            career goals.
+                        </p>
+                    </div>
+
+                    <!-- Feature 2: Skill Development -->
+                    <div
+                        class="card card-entrance bg-card-background border border-card-border rounded-xl p-6 text-center shadow-lg transform hover:scale-105 transition-transform duration-300">
+                        <div class="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center mb-4 mx-auto">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" class="text-acadx-light-purple">
+                                <path d="M9 12l2 2 4-4" />
+                                <path d="M21 12c-1 0-3-1-3-3s2-3 3-3 3 1 3 3-2 3-3 3" />
+                                <path d="M3 12c1 0 3-1 3-3s-2-3-3-3-3 1-3 3 2 3 3 3" />
+                                <path d="M12 3c0 1-1 3-3 3s-3-2-3-3 1-3 3-3 3 2 3 3" />
+                                <path d="M12 21c0-1 1-3 3-3s3 2 3 3-1 3-3 3-3-2-3-3" />
+                            </svg>
+</div>
+                        <h3 class="text-xl font-semibold mb-2">Skill Development</h3>
+                        <p class="text-acadx-light-purple text-sm">
+                            Access courses, workshops, and mentorship programs to enhance your technical and soft
+                            skills.
               </p>
-<div class="flex flex-wrap gap-4 justify-center mt-4">
-<a class="px-8 py-4 rounded-lg text-lg font-bold bg-primary text-white hover:opacity-90 transition-opacity shadow-lg" href="#">Get Started</a>
-<a class="px-8 py-4 rounded-lg text-lg font-bold bg-gray-200/80 dark:bg-gray-800/80 text-gray-800 dark:text-gray-200 hover:bg-gray-300/80 dark:hover:bg-gray-700/80 transition-colors shadow-lg" href="#">Log In</a>
+</div>
+
+                    <!-- Feature 3: Portfolio Builder -->
+                    <div
+                        class="card card-entrance bg-card-background border border-card-border rounded-xl p-6 text-center shadow-lg transform hover:scale-105 transition-transform duration-300">
+                        <div class="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center mb-4 mx-auto">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" class="text-acadx-light-purple">
+                                <rect width="20" height="14" x="2" y="3" rx="2" ry="2" />
+                                <line x1="8" y1="21" x2="16" y2="21" />
+                                <line x1="12" y1="17" x2="12" y2="21" />
+                            </svg>
+</div>
+                        <h3 class="text-xl font-semibold mb-2">Portfolio Builder</h3>
+                        <p class="text-acadx-light-purple text-sm">
+                            Showcase your projects, achievements, and internship experiences in a professional
+                            portfolio.
+                        </p>
+</div>
+
+                    <!-- Feature 4: Networking -->
+                    <div
+                        class="card card-entrance bg-card-background border border-card-border rounded-xl p-6 text-center shadow-lg transform hover:scale-105 transition-transform duration-300">
+                        <div class="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center mb-4 mx-auto">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" class="text-acadx-light-purple">
+                                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                                <circle cx="9" cy="7" r="4" />
+                                <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                            </svg>
+</div>
+                        <h3 class="text-xl font-semibold mb-2">Professional Networking</h3>
+                        <p class="text-acadx-light-purple text-sm">
+                            Connect with industry professionals, mentors, and fellow students to expand your network.
+                        </p>
+</div>
+
+                    <!-- Feature 5: Career Guidance -->
+                    <div
+                        class="card card-entrance bg-card-background border border-card-border rounded-xl p-6 text-center shadow-lg transform hover:scale-105 transition-transform duration-300">
+                        <div class="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center mb-4 mx-auto">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" class="text-acadx-light-purple">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                                <polyline points="14,2 14,8 20,8" />
+                                <line x1="16" y1="13" x2="8" y2="13" />
+                                <line x1="16" y1="17" x2="8" y2="17" />
+                                <polyline points="10,9 9,9 8,9" />
+                            </svg>
+</div>
+                        <h3 class="text-xl font-semibold mb-2">Career Guidance</h3>
+                        <p class="text-acadx-light-purple text-sm">
+                            Get personalized career advice and roadmap planning from industry experts and career
+                            counselors.
+                        </p>
+</div>
+
+                    <!-- Feature 6: Application Tracking -->
+                    <div
+                        class="card card-entrance bg-card-background border border-card-border rounded-xl p-6 text-center shadow-lg transform hover:scale-105 transition-transform duration-300">
+                        <div class="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center mb-4 mx-auto">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" class="text-acadx-light-purple">
+                                <polyline points="22,12 18,12 15,21 9,3 6,12 2,12" />
+                            </svg>
+</div>
+                        <h3 class="text-xl font-semibold mb-2">Application Tracking</h3>
+                        <p class="text-acadx-light-purple text-sm">
+                            Track your internship applications, deadlines, and interview schedules all in one place.
+                        </p>
 </div>
 </div>
+
+                
 </div>
-</section>
-<section class="py-20 md:py-24 bg-background-light dark:bg-background-dark">
-<div class="container mx-auto px-6">
-<div class="max-w-4xl mx-auto text-center mb-16">
-<h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white">Why Choose AcadX?</h2>
-<p class="mt-4 text-lg text-gray-600 dark:text-gray-400">
-                AcadX provides students with unparalleled access to internships and networking opportunities.
-              </p>
-</div>
-<div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-<div class="bg-white dark:bg-gray-900/50 p-6 rounded-xl border border-gray-200 dark:border-gray-800 flex flex-col items-start text-left gap-4 transition-all hover:shadow-xl hover:-translate-y-1">
-<div class="bg-primary/10 p-3 rounded-lg">
-<span class="material-symbols-outlined text-primary text-3xl">work</span>
-</div>
-<h3 class="text-xl font-bold text-gray-900 dark:text-white">Exclusive Internships</h3>
-<p class="text-gray-600 dark:text-gray-400">Access a wide range of internships from leading companies, tailored to your field of study.</p>
-</div>
-<div class="bg-white dark:bg-gray-900/50 p-6 rounded-xl border border-gray-200 dark:border-gray-800 flex flex-col items-start text-left gap-4 transition-all hover:shadow-xl hover:-translate-y-1">
-<div class="bg-primary/10 p-3 rounded-lg">
-<span class="material-symbols-outlined text-primary text-3xl">groups</span>
-</div>
-<h3 class="text-xl font-bold text-gray-900 dark:text-white">Faculty Connections</h3>
-<p class="text-gray-600 dark:text-gray-400">Connect with experienced faculty for mentorship and guidance in your academic journey.</p>
-</div>
-<div class="bg-white dark:bg-gray-900/50 p-6 rounded-xl border border-gray-200 dark:border-gray-800 flex flex-col items-start text-left gap-4 transition-all hover:shadow-xl hover:-translate-y-1">
-<div class="bg-primary/10 p-3 rounded-lg">
-<span class="material-symbols-outlined text-primary text-3xl">lan</span>
-</div>
-<h3 class="text-xl font-bold text-gray-900 dark:text-white">Industry Networking</h3>
-<p class="text-gray-600 dark:text-gray-400">Build your professional network by connecting with industry professionals and alumni.</p>
-</div>
-<div class="bg-white dark:bg-gray-900/50 p-6 rounded-xl border border-gray-200 dark:border-gray-800 flex flex-col items-start text-left gap-4 transition-all hover:shadow-xl hover:-translate-y-1">
-<div class="bg-primary/10 p-3 rounded-lg">
-<span class="material-symbols-outlined text-primary text-3xl">school</span>
-</div>
-<h3 class="text-xl font-bold text-gray-900 dark:text-white">Career Development</h3>
-<p class="text-gray-600 dark:text-gray-400">Enhance your skills and prepare for your future career with our comprehensive resources.</p>
-</div>
-</div>
-</div>
-</section>
 </main>
-<footer class="bg-gray-100 dark:bg-gray-900/50 border-t border-gray-200 dark:border-gray-800">
-<div class="container mx-auto px-6 py-8">
-<div class="flex flex-col md:flex-row justify-between items-center text-center md:text-left gap-6">
-<p class="text-gray-500 dark:text-gray-400">© 2024 AcadX. All rights reserved.</p>
-<div class="flex flex-wrap justify-center gap-6">
-<a class="text-gray-500 dark:text-gray-400 hover:text-primary dark:hover:text-primary transition-colors" href="#">About</a>
-<a class="text-gray-500 dark:text-gray-400 hover:text-primary dark:hover:text-primary transition-colors" href="#">Contact</a>
-<a class="text-gray-500 dark:text-gray-400 hover:text-primary dark:hover:text-primary transition-colors" href="#">Privacy Policy</a>
-<a class="text-gray-500 dark:text-gray-400 hover:text-primary dark:hover:text-primary transition-colors" href="#">Terms of Service</a>
+        <!-- Footer Section -->
+        <footer class="relative z-10 bg-zinc-50 dark:bg-zinc-900 border-t border-zinc-200 dark:border-zinc-800 mt-16">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                    <!-- Company Info -->
+                    <div class="md:col-span-2">
+                        <div class="flex items-center gap-3 mb-4">
+                            <svg class="h-8 w-8 text-primary pulse-glow" fill="none" stroke="currentColor"
+                                viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 14l9-5-9-5-9 5 9 5z"></path>
+                                <path
+                                    d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-5.998 12.078 12.078 0 01.665-6.479L12 14z">
+                                </path>
+                                <path
+                                    d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-5.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222 4 2.222V20M12 14L8 12l4-2.222L16 12l-4 2z"
+                                    stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+                            </svg>
+                            <h3 class="text-2xl font-bold text-zinc-900 dark:text-zinc-100 gradient-text">AcadX</h3>
+                        </div>
+                        <p class="text-zinc-600 dark:text-zinc-400 mb-6 max-w-md">
+                            Empowering students to build successful careers through meaningful internship experiences
+                            and professional development.
+                        </p>
+                    </div>
+
+                    <!-- Quick Links -->
+                    <div>
+                        <h4 class="text-lg font-semibold text-zinc-900 dark:text-zinc-100 mb-4">For Students</h4>
+                        <ul class="space-y-3">
+                            <li><a href="#"
+                                    class="text-zinc-600 dark:text-zinc-400 hover:text-primary transition-colors duration-300">Find
+                                    Internships</a>
+                            </li>
+                            <li><a href="#"
+                                    class="text-zinc-600 dark:text-zinc-400 hover:text-primary transition-colors duration-300">Build
+                                    Portfolio</a>
+                            </li>
+                            <li><a href="#"
+                                    class="text-zinc-600 dark:text-zinc-400 hover:text-primary transition-colors duration-300">Skill
+                                    Development</a>
+                            </li>
+                            <li><a href="#"
+                                    class="text-zinc-600 dark:text-zinc-400 hover:text-primary transition-colors duration-300">Career
+                                    Guidance</a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Support -->
+                    <div>
+                        <h4 class="text-lg font-semibold text-zinc-900 dark:text-zinc-100 mb-4">Support</h4>
+                        <ul class="space-y-3">
+                            <li><a href="#"
+                                    class="text-zinc-600 dark:text-zinc-400 hover:text-primary transition-colors duration-300">Help
+                                    Center</a>
+                            </li>
+                            <li><a href="#"
+                                    class="text-zinc-600 dark:text-zinc-400 hover:text-primary transition-colors duration-300">Contact
+                                    Us</a>
+                            </li>
+                            <li><a href="#"
+                                    class="text-zinc-600 dark:text-zinc-400 hover:text-primary transition-colors duration-300">FAQ</a>
+                            </li>
+                            <li><a href="#"
+                                    class="text-zinc-600 dark:text-zinc-400 hover:text-primary transition-colors duration-300">Privacy
+                                    Policy</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Bottom Bar -->
+                <div class="mt-12 pt-8 border-t border-zinc-200 dark:border-zinc-800">
+                    <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                        <p class="text-zinc-600 dark:text-zinc-400 text-sm">
+                            © 2025 AcadX. All rights reserved.
+                        </p>
 </div>
 </div>
 </div>
 </footer>
 </div>
 
-</body></html>
+    <script>
+        // Theme Toggle Functionality
+        const themeToggle = document.getElementById('theme-toggle');
+        const sunIcon = document.getElementById('sun-icon');
+        const moonIcon = document.getElementById('moon-icon');
+        const html = document.documentElement;
+
+        // Check for saved theme preference or default to dark
+        const currentTheme = localStorage.getItem('theme') || 'dark';
+
+        function setTheme(theme) {
+            if (theme === 'light') {
+                html.classList.remove('dark');
+                html.classList.add('light');
+                sunIcon.classList.remove('hidden');
+                moonIcon.classList.add('hidden');
+                localStorage.setItem('theme', 'light');
+            } else {
+                html.classList.remove('light');
+                html.classList.add('dark');
+                sunIcon.classList.add('hidden');
+                moonIcon.classList.remove('hidden');
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        // Initialize theme
+        setTheme(currentTheme);
+
+        // Theme toggle event listener
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = html.classList.contains('dark') ? 'dark' : 'light';
+            setTheme(currentTheme === 'dark' ? 'light' : 'dark');
+        });
+
+        // Mouse tracking for background animations
+        let mouseX = 0;
+        let mouseY = 0;
+        let isMouseMoving = false;
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            isMouseMoving = true;
+        });
+
+        document.addEventListener('mouseleave', () => {
+            isMouseMoving = false;
+        });
+
+        // Animate mouse followers
+        function animateMouseFollowers() {
+            const followers = [
+                { element: document.getElementById('mouse-follower-1'), offsetX: 0, offsetY: 0, speed: 0.05 },
+                { element: document.getElementById('mouse-follower-2'), offsetX: 50, offsetY: 30, speed: 0.03 },
+                { element: document.getElementById('mouse-follower-3'), offsetX: -30, offsetY: -50, speed: 0.08 }
+            ];
+
+            followers.forEach(follower => {
+                if (follower.element && isMouseMoving) {
+                    const targetX = mouseX - follower.element.offsetWidth / 2 + follower.offsetX;
+                    const targetY = mouseY - follower.element.offsetHeight / 2 + follower.offsetY;
+
+                    const currentX = parseFloat(follower.element.style.left) || 0;
+                    const currentY = parseFloat(follower.element.style.top) || 0;
+
+                    const newX = currentX + (targetX - currentX) * follower.speed;
+                    const newY = currentY + (targetY - currentY) * follower.speed;
+
+                    follower.element.style.left = newX + 'px';
+                    follower.element.style.top = newY + 'px';
+                }
+            });
+
+            requestAnimationFrame(animateMouseFollowers);
+        }
+
+        // Start mouse follower animation
+        animateMouseFollowers();
+
+        // Add scroll-triggered animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationPlayState = 'running';
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for scroll animations
+        document.addEventListener('DOMContentLoaded', () => {
+            const animatedElements = document.querySelectorAll('.fade-in, .card-entrance');
+            animatedElements.forEach(el => {
+                observer.observe(el);
+            });
+        });
+
+        // Add click ripple effect to buttons
+        function createRipple(event) {
+            const button = event.currentTarget;
+            const circle = document.createElement('span');
+            const diameter = Math.max(button.clientWidth, button.clientHeight);
+            const radius = diameter / 2;
+
+            circle.style.width = circle.style.height = `${diameter}px`;
+            circle.style.left = `${event.clientX - button.offsetLeft - radius}px`;
+            circle.style.top = `${event.clientY - button.offsetTop - radius}px`;
+            circle.classList.add('ripple');
+
+            const ripple = button.getElementsByClassName('ripple')[0];
+            if (ripple) {
+                ripple.remove();
+            }
+
+            button.appendChild(circle);
+        }
+
+        // Add ripple effect to all buttons
+        document.addEventListener('DOMContentLoaded', () => {
+            const buttons = document.querySelectorAll('button, a');
+            buttons.forEach(button => {
+                button.addEventListener('click', createRipple);
+            });
+        });
+
+        // Add relative positioning to buttons for ripple effect
+        document.addEventListener('DOMContentLoaded', () => {
+            const buttons = document.querySelectorAll('button');
+            buttons.forEach(button => {
+                if (getComputedStyle(button).position === 'static') {
+                    button.style.position = 'relative';
+                    button.style.overflow = 'hidden';
+                }
+            });
+        });
+
+        // Add CSS for ripple effect
+        const rippleStyle = document.createElement('style');
+        rippleStyle.textContent = `
+      .ripple {
+        position: absolute;
+        border-radius: 50%;
+        background-color: rgba(255, 255, 255, 0.3);
+        transform: scale(0);
+        animation: ripple-animation 0.6s linear;
+        pointer-events: none;
+      }
+      
+      @keyframes ripple-animation {
+        to {
+          transform: scale(4);
+          opacity: 0;
+        }
+      }
+    `;
+        document.head.appendChild(rippleStyle);
+    </script>
+</body>
+
+</html>

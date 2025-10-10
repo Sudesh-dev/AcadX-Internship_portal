@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - AcadX</title>
+    <link crossorigin="" href="https://fonts.gstatic.com/" rel="preconnect" />
+    <link as="style" href="https://fonts.googleapis.com/css2?display=swap&amp;family=Space+Grotesk:wght@400;500;700"
+        onload="this.rel='stylesheet'" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=container-queries"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        'acadx-dark-blue': '#1a1b26',
+                        'acadx-purple': '#6c5cf6',
+                        'acadx-light-purple': '#a29bfe',
+                        'acadx-gradient-start': '#6c5cf6',
+                        'acadx-gradient-end': '#a29bfe',
+                        'card-background': '#2d2e3b',
+                        'card-border': '#4a4b5d',
+                        "primary": "#6c5cf6",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#1a1b26",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"]
+                    },
+                    backgroundImage: {
+                        'gradient-main': 'linear-gradient(135deg, #1a1b26, #2d2e3b)',
+                        'gradient-button': 'linear-gradient(90deg, #6c5cf6, #a29bfe)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Base animations and transitions */
+        .card-container {
+            perspective: 1000px;
+        }
+
+        .card {
+            transition: transform 0.5s, box-shadow 0.5s;
+            transform-style: preserve-3d;
+        }
+
+        /* Fade in animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        .fade-in-delay-1 {
+            animation-delay: 0.2s;
+        }
+
+        .fade-in-delay-2 {
+            animation-delay: 0.4s;
+        }
+
+        .fade-in-delay-3 {
+            animation-delay: 0.6s;
+        }
+
+        /* Button hover animations */
+        .btn-animated {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .btn-animated::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-animated:hover::before {
+            left: 100%;
+        }
+
+        /* Floating animation for header */
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        /* Pulse animation for logo */
+        .pulse-glow {
+            animation: pulseGlow 2s ease-in-out infinite alternate;
+        }
+
+        /* Gradient text animation */
+        .gradient-text {
+            background: linear-gradient(-45deg, #6c5cf6, #a29bfe, #c084fc, #6c5cf6);
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 3s ease infinite;
+        }
+
+        /* Card entrance animations */
+        .card-entrance {
+            opacity: 0;
+            transform: translateY(50px) scale(0.9);
+            animation: cardEntrance 0.6s ease-out forwards;
+        }
+
+        .card-entrance:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .card-entrance:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .card-entrance:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        .card-entrance:nth-child(4) {
+            animation-delay: 0.4s;
+        }
+
+        /* Keyframe animations */
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes floating {
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes pulseGlow {
+            0% {
+                filter: drop-shadow(0 0 5px rgba(108, 92, 246, 0.3));
+            }
+
+            100% {
+                filter: drop-shadow(0 0 20px rgba(108, 92, 246, 0.6));
+            }
+        }
+
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        @keyframes cardEntrance {
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Enhanced blob animations */
+        @keyframes move-blob-1 {
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1) rotate(0deg);
+                opacity: 0.7;
+            }
+
+            25% {
+                transform: translate(40vw, 20vh) scale(1.2) rotate(90deg);
+                opacity: 0.9;
+            }
+
+            50% {
+                transform: translate(60vw, 80vh) scale(0.8) rotate(180deg);
+                opacity: 0.5;
+            }
+
+            75% {
+                transform: translate(10vw, 60vh) scale(1.1) rotate(270deg);
+                opacity: 0.8;
+            }
+        }
+
+        @keyframes move-blob-2 {
+            0%,
+            100% {
+                transform: translate(80vw, 20vh) scale(1) rotate(0deg);
+                opacity: 0.6;
+            }
+
+            25% {
+                transform: translate(50vw, 50vh) scale(1.3) rotate(-90deg);
+                opacity: 0.8;
+            }
+
+            50% {
+                transform: translate(20vw, 70vh) scale(0.9) rotate(-180deg);
+                opacity: 0.4;
+            }
+
+            75% {
+                transform: translate(90vw, 40vh) scale(1.2) rotate(-270deg);
+                opacity: 0.7;
+            }
+        }
+
+        @keyframes move-blob-3 {
+            0%,
+            100% {
+                transform: translate(30vw, 70vh) scale(1) rotate(0deg);
+                opacity: 0.5;
+            }
+
+            25% {
+                transform: translate(70vw, 10vh) scale(0.8) rotate(45deg);
+                opacity: 0.7;
+            }
+
+            50% {
+                transform: translate(10vw, 10vh) scale(1.2) rotate(90deg);
+                opacity: 0.9;
+            }
+
+            75% {
+                transform: translate(50vw, 90vh) scale(1.1) rotate(135deg);
+                opacity: 0.6;
+            }
+        }
+
+        /* Enhanced blob styles */
+        .animate-blob-1 {
+            width: 40vw;
+            height: 40vw;
+            min-width: 300px;
+            min-height: 300px;
+            animation: move-blob-1 20s infinite ease-in-out;
+            filter: blur(40px);
+        }
+
+        .animate-blob-2 {
+            width: 30vw;
+            height: 30vw;
+            min-width: 200px;
+            min-height: 200px;
+            animation: move-blob-2 25s infinite ease-in-out;
+            filter: blur(35px);
+        }
+
+        .animate-blob-3 {
+            width: 35vw;
+            height: 35vw;
+            min-width: 250px;
+            min-height: 250px;
+            animation: move-blob-3 18s infinite ease-in-out;
+            filter: blur(45px);
+        }
+
+        /* Mouse-controlled background elements */
+        .mouse-follower {
+            position: fixed;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1;
+            transition: all 0.1s ease-out;
+        }
+
+        .mouse-follower-1 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(108, 92, 246, 0.15) 0%, transparent 70%);
+            filter: blur(60px);
+        }
+
+        .mouse-follower-2 {
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(162, 155, 254, 0.1) 0%, transparent 70%);
+            filter: blur(40px);
+        }
+
+        .mouse-follower-3 {
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(192, 132, 252, 0.2) 0%, transparent 70%);
+            filter: blur(30px);
+        }
+
+        /* Theme toggle button */
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(108, 92, 246, 0.1);
+            border: 1px solid rgba(108, 92, 246, 0.2);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .theme-toggle:hover {
+            background: rgba(108, 92, 246, 0.2);
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(108, 92, 246, 0.3);
+        }
+
+        .theme-toggle svg {
+            transition: all 0.3s ease;
+        }
+
+        /* Sidebar styles */
+        .sidebar {
+            transition: transform 0.3s ease;
+        }
+
+        .sidebar.closed {
+            transform: translateX(-100%);
+        }
+
+        /* Light theme styles */
+        .light .mouse-follower-1 {
+            background: radial-gradient(circle, rgba(108, 92, 246, 0.08) 0%, transparent 70%);
+        }
+
+        .light .mouse-follower-2 {
+            background: radial-gradient(circle, rgba(162, 155, 254, 0.06) 0%, transparent 70%);
+        }
+
+        .light .mouse-follower-3 {
+            background: radial-gradient(circle, rgba(192, 132, 252, 0.1) 0%, transparent 70%);
+        }
+
+        /* Light theme background blobs */
+        .light #blob {
+            background: rgba(108, 92, 246, 0.1) !important;
+        }
+
+        .light #blob2 {
+            background: rgba(162, 155, 254, 0.08) !important;
+        }
+
+        .light #blob3 {
+            background: rgba(192, 132, 252, 0.12) !important;
+        }
+
+        /* Light theme text colors */
+        .light .text-acadx-light-purple {
+            color: #6b7280 !important;
+        }
+
+        .light .text-zinc-600 {
+            color: #6b7280 !important;
+        }
+
+        .light .text-zinc-400 {
+            color: #9ca3af !important;
+        }
+
+        /* Light theme card backgrounds */
+        .light .bg-card-background {
+            background-color: #ffffff !important;
+            border-color: #e5e7eb !important;
+        }
+
+        /* Light theme navbar */
+        .light .border-zinc-200\/50 {
+            border-color: rgba(229, 231, 235, 0.5) !important;
+        }
+
+        /* Dashboard specific styles */
+        .dashboard-card {
+            transition: all 0.3s ease;
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(108, 92, 246, 0.1);
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, rgba(108, 92, 246, 0.1), rgba(162, 155, 254, 0.1));
+            border: 1px solid rgba(108, 92, 246, 0.2);
+        }
+
+        /* Responsive animations */
+        @media (max-width: 768px) {
+            .fade-in {
+                animation-duration: 0.6s;
+            }
+
+            .card-entrance {
+                animation-duration: 0.4s;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark font-display text-zinc-900 dark:text-zinc-100">
+    <!-- Theme Toggle Button -->
+    <button id="theme-toggle" class="theme-toggle">
+        <svg id="sun-icon" class="w-5 h-5 text-white hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z">
+            </path>
+        </svg>
+        <svg id="moon-icon" class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z">
+            </path>
+        </svg>
+    </button>
+
+    <!-- Background Animation Blobs -->
+    <div class="fixed inset-0 z-0 overflow-hidden" id="blob-container">
+        <div class="absolute bg-primary/20 dark:bg-primary/30 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob-1"
+            id="blob"></div>
+        <div class="absolute bg-primary/20 dark:bg-primary/30 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob-2"
+            id="blob2" style="animation-delay: 2s;"></div>
+        <div class="absolute bg-primary/20 dark:bg-primary/30 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob-3"
+            id="blob3" style="animation-delay: 4s;"></div>
+    </div>
+
+    <!-- Mouse-Controlled Background Elements -->
+    <div class="mouse-follower mouse-follower-1" id="mouse-follower-1"></div>
+    <div class="mouse-follower mouse-follower-2" id="mouse-follower-2"></div>
+    <div class="mouse-follower mouse-follower-3" id="mouse-follower-3"></div>
+
+    <!-- Dashboard Layout -->
+    <div class="relative z-10 flex min-h-screen">
+        <!-- Sidebar -->
+        <div id="sidebar" class="sidebar fixed inset-y-0 left-0 z-50 w-64 bg-card-background border-r border-card-border transform transition-transform duration-300 ease-in-out">
+            <!-- Sidebar Header -->
+            <div class="flex items-center justify-between p-6 border-b border-card-border">
+                <div class="flex items-center gap-3">
+                    <svg class="h-8 w-8 text-primary pulse-glow" fill="none" stroke="currentColor"
+                        viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 14l9-5-9-5-9 5 9 5z"></path>
+                        <path
+                            d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-5.998 12.078 12.078 0 01.665-6.479L12 14z">
+                        </path>
+                        <path
+                            d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-5.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222 4 2.222V20M12 14L8 12l4-2.222L16 12l-4 2z"
+                            stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+                    </svg>
+                    <h2 class="text-xl font-bold text-zinc-900 dark:text-zinc-100 gradient-text">AcadX</h2>
+                </div>
+                <button id="sidebar-toggle" class="md:hidden p-2 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- User Profile -->
+            <div class="p-6 border-b border-card-border">
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-full bg-gradient-button flex items-center justify-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" class="text-white">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-zinc-900 dark:text-zinc-100" id="user-name">Student User</h3>
+                        <p class="text-sm text-zinc-600 dark:text-zinc-400" id="user-university">University Student</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation Menu -->
+            <nav class="p-6 space-y-2">
+                <a href="student_dashboard.html" class="nav-item active flex items-center gap-3 p-3 rounded-lg text-zinc-900 dark:text-zinc-100 bg-primary/10 border border-primary/20 transition-all">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <rect x="3" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="14" width="7" height="7"></rect>
+                        <rect x="3" y="14" width="7" height="7"></rect>
+                    </svg>
+                    Dashboard
+                </a>
+                
+                <a href="internship_portal.html" class="nav-item flex items-center gap-3 p-3 rounded-lg text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-all">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                        <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                    </svg>
+                    Internships
+                </a>
+                
+                <a href="learning_resources.html" class="nav-item flex items-center gap-3 p-3 rounded-lg text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-all">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M9 12l2 2 4-4"></path>
+                        <path d="M21 12c-1 0-3-1-3-3s2-3 3-3 3 1 3 3-2 3-3 3"></path>
+                        <path d="M3 12c1 0 3-1 3-3s-2-3-3-3-3 1-3 3 2 3 3 3"></path>
+                        <path d="M12 3c0 1-1 3-3 3s-3-2-3-3 1-3 3-3 3 2 3 3"></path>
+                        <path d="M12 21c0-1 1-3 3-3s3 2 3 3-1 3-3 3-3-2-3-3"></path>
+                    </svg>
+                    Learning Resources
+                </a>
+                
+                <a href="portfolio.html" class="nav-item flex items-center gap-3 p-3 rounded-lg text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-all">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <rect width="20" height="14" x="2" y="3" rx="2" ry="2"></rect>
+                        <line x1="8" y1="21" x2="16" y2="21"></line>
+                        <line x1="12" y1="17" x2="12" y2="21"></line>
+                    </svg>
+                    Portfolio
+                </a>
+                
+                <a href="applications.html" class="nav-item flex items-center gap-3 p-3 rounded-lg text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-all">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14,2 14,8 20,8"></polyline>
+                        <line x1="16" y1="13" x2="8" y2="13"></line>
+                        <line x1="16" y1="17" x2="8" y2="17"></line>
+                    </svg>
+                    Applications
+                </a>
+                
+                <a href="profile_edit.html" class="nav-item flex items-center gap-3 p-3 rounded-lg text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-all">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                    Profile
+                </a>
+            </nav>
+        </div>
+
+        <!-- Main Content -->
+        <div class="flex-1 ml-0 md:ml-64">
+            <!-- Top Navigation -->
+            <header class="bg-card-background border-b border-card-border px-6 py-4">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-4">
+                        <button id="mobile-sidebar-toggle" class="md:hidden p-2 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                            </svg>
+                        </button>
+                        <h1 class="text-2xl font-bold text-zinc-900 dark:text-zinc-100">Dashboard</h1>
+                    </div>
+                    
+                    <div class="flex items-center gap-4">
+                        <!-- Notifications -->
+                        <button class="relative p-2 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path>
+                            </svg>
+                            <span class="absolute top-0 right-0 w-2 h-2 bg-red-500 rounded-full"></span>
+                        </button>
+                        
+                        <!-- User Menu -->
+                        <div class="relative">
+                            <button id="profile-menu-toggle" class="flex items-center gap-2 p-2 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800">
+                                <div class="w-8 h-8 rounded-full bg-gradient-button flex items-center justify-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" class="text-white">
+                                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                        <circle cx="12" cy="7" r="4"></circle>
+                                    </svg>
+                                </div>
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </button>
+                            
+                            <!-- Profile Dropdown Menu -->
+                            <div id="profile-dropdown" class="absolute right-0 mt-2 w-48 bg-white dark:bg-zinc-800 rounded-lg shadow-lg border border-zinc-200 dark:border-zinc-700 hidden z-50">
+                                <div class="py-2">
+                                    <div class="px-4 py-2 border-b border-zinc-200 dark:border-zinc-700">
+                                        <p class="text-sm font-medium text-zinc-900 dark:text-zinc-100" id="dropdown-user-name">Student User</p>
+                                        <p class="text-xs text-zinc-600 dark:text-zinc-400" id="dropdown-user-email">student@university.edu</p>
+                                    </div>
+                                    <a href="profile_edit.html" class="flex items-center gap-3 px-4 py-2 text-sm text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-700 transition-colors">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                            <circle cx="12" cy="7" r="4"></circle>
+                                        </svg>
+                                        Edit Profile
+                                    </a>
+                                    <a href="#settings" class="flex items-center gap-3 px-4 py-2 text-sm text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-700 transition-colors">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <circle cx="12" cy="12" r="3"></circle>
+                                            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1 1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                                        </svg>
+                                        Settings
+                                    </a>
+                                    <a href="#help" class="flex items-center gap-3 px-4 py-2 text-sm text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-700 transition-colors">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <circle cx="12" cy="12" r="10"></circle>
+                                            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                                            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                                        </svg>
+                                        Help Center
+                                    </a>
+                                    <div class="border-t border-zinc-200 dark:border-zinc-700 my-1"></div>
+                                    <button id="sign-out-btn" class="flex items-center gap-3 px-4 py-2 text-sm text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 w-full text-left transition-colors">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                                            <polyline points="16,17 21,12 16,7"></polyline>
+                                            <line x1="21" y1="12" x2="9" y2="12"></line>
+                                        </svg>
+                                        Sign Out
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <main class="p-6">
+                <!-- Welcome Section -->
+                <div class="mb-8 fade-in">
+                    <h2 class="text-3xl font-bold text-zinc-900 dark:text-zinc-100 mb-2">
+                        Welcome back, <span class="gradient-text" id="welcome-name">Student</span>! 👋
+                    </h2>
+                    <p class="text-lg text-zinc-600 dark:text-zinc-400">
+                        Ready to find your next internship opportunity?
+                    </p>
+                </div>
+
+                <!-- Quick Stats -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8 mb-8">
+                    <div>
+                        <div class="stat-card dashboard-card card-entrance p-6 rounded-xl">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm text-zinc-600 dark:text-zinc-400">Applications Sent</p>
+                                    <p class="text-3xl font-bold text-zinc-900 dark:text-zinc-100">12</p>
+                                </div>
+                                <div class="w-12 h-12 rounded-full bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" class="text-blue-600">
+                                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                        <polyline points="14,2 14,8 20,8"></polyline>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="stat-card dashboard-card card-entrance p-6 rounded-xl">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm text-zinc-600 dark:text-zinc-400">Interviews</p>
+                                    <p class="text-3xl font-bold text-zinc-900 dark:text-zinc-100">3</p>
+                                </div>
+                                <div class="w-12 h-12 rounded-full bg-green-100 dark:bg-green-900/30 flex items-center justify-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" class="text-green-600">
+                                        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                                        <circle cx="9" cy="7" r="4"></circle>
+                                        <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="stat-card dashboard-card card-entrance p-6 rounded-xl">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm text-zinc-600 dark:text-zinc-400">Skills Learned</p>
+                                    <p class="text-3xl font-bold text-zinc-900 dark:text-zinc-100">8</p>
+                                </div>
+                                <div class="w-12 h-12 rounded-full bg-purple-100 dark:bg-purple-900/30 flex items-center justify-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" class="text-purple-600">
+                                        <path d="M9 12l2 2 4-4"></path>
+                                        <path d="M21 12c-1 0-3-1-3-3s2-3 3-3 3 1 3 3-2 3-3 3"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="stat-card dashboard-card card-entrance p-6 rounded-xl">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm text-zinc-600 dark:text-zinc-400">Profile Views</p>
+                                    <p class="text-3xl font-bold text-zinc-900 dark:text-zinc-100">24</p>
+                                </div>
+                                <div class="w-12 h-12 rounded-full bg-orange-100 dark:bg-orange-900/30 flex items-center justify-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" class="text-orange-600">
+                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                        <circle cx="12" cy="12" r="3"></circle>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Dashboard Content -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- Left Column -->
+                    <div class="lg:col-span-2">
+                        <div class="grid grid-cols-1 gap-6">
+                        <!-- Recent Activity -->
+                        <div>
+                            <div class="bg-card-background border border-card-border rounded-xl p-6 dashboard-card fade-in">
+                                <h3 class="text-xl font-bold text-zinc-900 dark:text-zinc-100 mb-4">Recent Activity</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-center gap-4 p-4 rounded-lg bg-zinc-50 dark:bg-zinc-800">
+                                    <div class="w-10 h-10 rounded-full bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                            stroke-linejoin="round" class="text-blue-600">
+                                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                        </svg>
+                                    </div>
+                                    <div class="flex-1">
+                                        <p class="font-medium text-zinc-900 dark:text-zinc-100">Applied to Software Engineer Intern at TechCorp</p>
+                                        <p class="text-sm text-zinc-600 dark:text-zinc-400">2 hours ago</p>
+                                    </div>
+                                    <span class="px-2 py-1 text-xs bg-blue-100 dark:bg-blue-900/30 text-blue-600 rounded-full">Applied</span>
+                                </div>
+
+                                <div class="flex items-center gap-4 p-4 rounded-lg bg-zinc-50 dark:bg-zinc-800">
+                                    <div class="w-10 h-10 rounded-full bg-green-100 dark:bg-green-900/30 flex items-center justify-center">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                            stroke-linejoin="round" class="text-green-600">
+                                            <path d="M9 12l2 2 4-4"></path>
+                                        </svg>
+                                    </div>
+                                    <div class="flex-1">
+                                        <p class="font-medium text-zinc-900 dark:text-zinc-100">Completed JavaScript Fundamentals Course</p>
+                                        <p class="text-sm text-zinc-600 dark:text-zinc-400">1 day ago</p>
+                                    </div>
+                                    <span class="px-2 py-1 text-xs bg-green-100 dark:bg-green-900/30 text-green-600 rounded-full">Completed</span>
+                                </div>
+
+                                <div class="flex items-center gap-4 p-4 rounded-lg bg-zinc-50 dark:bg-zinc-800">
+                                    <div class="w-10 h-10 rounded-full bg-purple-100 dark:bg-purple-900/30 flex items-center justify-center">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                            stroke-linejoin="round" class="text-purple-600">
+                                            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                                        </svg>
+                                    </div>
+                                    <div class="flex-1">
+                                        <p class="font-medium text-zinc-900 dark:text-zinc-100">Profile viewed by DataTech Solutions</p>
+                                        <p class="text-sm text-zinc-600 dark:text-zinc-400">3 days ago</p>
+                                    </div>
+                                    <span class="px-2 py-1 text-xs bg-purple-100 dark:bg-purple-900/30 text-purple-600 rounded-full">Viewed</span>
+                                </div>
+                            </div>
+                            </div>
+                        </div>
+
+                        <!-- Recommended Internships -->
+                        <div>
+                            <div class="bg-card-background border border-card-border rounded-xl p-6 dashboard-card fade-in fade-in-delay-1">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="text-xl font-bold text-zinc-900 dark:text-zinc-100">Recommended Internships</h3>
+                                <button class="text-primary hover:text-primary/80 transition-colors">View All</button>
+                            </div>
+                            <div class="space-y-4">
+                                <div class="p-4 rounded-lg border border-zinc-200 dark:border-zinc-700 hover:border-primary transition-colors">
+                                    <div class="flex items-start justify-between">
+                                        <div class="flex-1">
+                                            <h4 class="font-semibold text-zinc-900 dark:text-zinc-100">Frontend Developer Intern</h4>
+                                            <p class="text-sm text-zinc-600 dark:text-zinc-400 mb-2">InnovateTech • Remote</p>
+                                            <p class="text-sm text-zinc-600 dark:text-zinc-400">Join our team to build amazing user interfaces using React and modern web technologies.</p>
+                                        </div>
+                                        <button class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors btn-animated">
+                                            Apply
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="p-4 rounded-lg border border-zinc-200 dark:border-zinc-700 hover:border-primary transition-colors">
+                                    <div class="flex items-start justify-between">
+                                        <div class="flex-1">
+                                            <h4 class="font-semibold text-zinc-900 dark:text-zinc-100">Data Science Intern</h4>
+                                            <p class="text-sm text-zinc-600 dark:text-zinc-400 mb-2">DataCorp • San Francisco, CA</p>
+                                            <p class="text-sm text-zinc-600 dark:text-zinc-400">Work with large datasets and machine learning models to solve real-world problems.</p>
+                                        </div>
+                                        <button class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors btn-animated">
+                                            Apply
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column -->
+                    <div class="lg:col-span-1">
+                        <div class="grid grid-cols-1 gap-6">
+                        <!-- Quick Actions -->
+                        <div>
+                            <div class="bg-card-background border border-card-border rounded-xl p-6 dashboard-card fade-in fade-in-delay-2">
+                            <h3 class="text-xl font-bold text-zinc-900 dark:text-zinc-100 mb-4">Quick Actions</h3>
+                            <div class="space-y-3">
+                                <button class="w-full flex items-center gap-3 p-3 rounded-lg bg-primary/10 hover:bg-primary/20 transition-colors btn-animated">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" class="text-primary">
+                                        <circle cx="11" cy="11" r="8"></circle>
+                                        <path d="M21 21l-4.35-4.35"></path>
+                                    </svg>
+                                    Search Internships
+                                </button>
+
+                                <button class="w-full flex items-center gap-3 p-3 rounded-lg bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors btn-animated">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <rect width="20" height="14" x="2" y="3" rx="2" ry="2"></rect>
+                                        <line x1="8" y1="21" x2="16" y2="21"></line>
+                                        <line x1="12" y1="17" x2="12" y2="21"></line>
+                                    </svg>
+                                    Update Portfolio
+                                </button>
+
+                                <button class="w-full flex items-center gap-3 p-3 rounded-lg bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors btn-animated">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <path d="M9 12l2 2 4-4"></path>
+                                    </svg>
+                                    Browse Learning Resources
+                                </button>
+                            </div>
+                            </div>
+                        </div>
+
+                        <!-- Learning Progress -->
+                        <div>
+                            <div class="bg-card-background border border-card-border rounded-xl p-6 dashboard-card fade-in fade-in-delay-3">
+                            <h3 class="text-xl font-bold text-zinc-900 dark:text-zinc-100 mb-4">Learning Progress</h3>
+                            <div class="space-y-4">
+                                <div>
+                                    <div class="flex justify-between items-center mb-2">
+                                        <span class="text-sm font-medium text-zinc-700 dark:text-zinc-300">JavaScript Fundamentals</span>
+                                        <span class="text-sm text-zinc-600 dark:text-zinc-400">100%</span>
+                                    </div>
+                                    <div class="w-full bg-zinc-200 dark:bg-zinc-700 rounded-full h-2">
+                                        <div class="bg-green-500 h-2 rounded-full" style="width: 100%"></div>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <div class="flex justify-between items-center mb-2">
+                                        <span class="text-sm font-medium text-zinc-700 dark:text-zinc-300">React Development</span>
+                                        <span class="text-sm text-zinc-600 dark:text-zinc-400">75%</span>
+                                    </div>
+                                    <div class="w-full bg-zinc-200 dark:bg-zinc-700 rounded-full h-2">
+                                        <div class="bg-blue-500 h-2 rounded-full" style="width: 75%"></div>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <div class="flex justify-between items-center mb-2">
+                                        <span class="text-sm font-medium text-zinc-700 dark:text-zinc-300">Data Structures</span>
+                                        <span class="text-sm text-zinc-600 dark:text-zinc-400">40%</span>
+                                    </div>
+                                    <div class="w-full bg-zinc-200 dark:bg-zinc-700 rounded-full h-2">
+                                        <div class="bg-purple-500 h-2 rounded-full" style="width: 40%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            </div>
+                        </div>
+
+                        <!-- Upcoming Deadlines -->
+                        <div>
+                            <div class="bg-card-background border border-card-border rounded-xl p-6 dashboard-card fade-in fade-in-delay-3">
+                            <h3 class="text-xl font-bold text-zinc-900 dark:text-zinc-100 mb-4">Upcoming Deadlines</h3>
+                            <div class="space-y-3">
+                                <div class="flex items-center gap-3 p-3 rounded-lg bg-red-50 dark:bg-red-900/20">
+                                    <div class="w-2 h-2 bg-red-500 rounded-full"></div>
+                                    <div class="flex-1">
+                                        <p class="text-sm font-medium text-zinc-900 dark:text-zinc-100">TechCorp Application</p>
+                                        <p class="text-xs text-zinc-600 dark:text-zinc-400">Due in 2 days</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center gap-3 p-3 rounded-lg bg-yellow-50 dark:bg-yellow-900/20">
+                                    <div class="w-2 h-2 bg-yellow-500 rounded-full"></div>
+                                    <div class="flex-1">
+                                        <p class="text-sm font-medium text-zinc-900 dark:text-zinc-100">InnovateTech Interview</p>
+                                        <p class="text-xs text-zinc-600 dark:text-zinc-400">Due in 5 days</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center gap-3 p-3 rounded-lg bg-blue-50 dark:bg-blue-900/20">
+                                    <div class="w-2 h-2 bg-blue-500 rounded-full"></div>
+                                    <div class="flex-1">
+                                        <p class="text-sm font-medium text-zinc-900 dark:text-zinc-100">DataCorp Portfolio Review</p>
+                                        <p class="text-xs text-zinc-600 dark:text-zinc-400">Due in 1 week</p>
+                                    </div>
+                                </div>
+                            </div>
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        // Theme Toggle Functionality
+        const themeToggle = document.getElementById('theme-toggle');
+        const sunIcon = document.getElementById('sun-icon');
+        const moonIcon = document.getElementById('moon-icon');
+        const html = document.documentElement;
+
+        // Check for saved theme preference or default to dark
+        const currentTheme = localStorage.getItem('theme') || 'dark';
+
+        function setTheme(theme) {
+            if (theme === 'light') {
+                html.classList.remove('dark');
+                html.classList.add('light');
+                sunIcon.classList.remove('hidden');
+                moonIcon.classList.add('hidden');
+                localStorage.setItem('theme', 'light');
+            } else {
+                html.classList.remove('light');
+                html.classList.add('dark');
+                sunIcon.classList.add('hidden');
+                moonIcon.classList.remove('hidden');
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        // Initialize theme
+        setTheme(currentTheme);
+
+        // Theme toggle event listener
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = html.classList.contains('dark') ? 'dark' : 'light';
+            setTheme(currentTheme === 'dark' ? 'light' : 'dark');
+        });
+
+        // Sidebar toggle functionality
+        const sidebar = document.getElementById('sidebar');
+        const sidebarToggle = document.getElementById('sidebar-toggle');
+        const mobileSidebarToggle = document.getElementById('mobile-sidebar-toggle');
+
+        function toggleSidebar() {
+            sidebar.classList.toggle('closed');
+        }
+
+        // Ensure sidebar is closed on small screens and open on larger screens
+        function setInitialSidebarState() {
+            if (window.innerWidth < 768) {
+                sidebar.classList.add('closed');
+            } else {
+                sidebar.classList.remove('closed');
+            }
+        }
+
+        if (sidebarToggle) {
+            sidebarToggle.addEventListener('click', toggleSidebar);
+        }
+
+        if (mobileSidebarToggle) {
+            mobileSidebarToggle.addEventListener('click', toggleSidebar);
+        }
+
+        // Set sidebar state on load and handle resize
+        document.addEventListener('DOMContentLoaded', setInitialSidebarState);
+        window.addEventListener('resize', setInitialSidebarState);
+
+        // Load user profile data
+        function loadUserProfile() {
+            const profileData = localStorage.getItem('studentProfile');
+            if (profileData) {
+                const profile = JSON.parse(profileData);
+                const userName = `${profile.firstName} ${profile.lastName}`;
+                const userUniversity = profile.university || 'University Student';
+                
+                document.getElementById('user-name').textContent = userName;
+                document.getElementById('user-university').textContent = userUniversity;
+                document.getElementById('welcome-name').textContent = profile.firstName || 'Student';
+                
+                // Update dropdown user info
+                document.getElementById('dropdown-user-name').textContent = userName;
+                document.getElementById('dropdown-user-email').textContent = profile.email || 'student@university.edu';
+            }
+        }
+
+        // Profile dropdown functionality
+        const profileMenuToggle = document.getElementById('profile-menu-toggle');
+        const profileDropdown = document.getElementById('profile-dropdown');
+        const signOutBtn = document.getElementById('sign-out-btn');
+
+        profileMenuToggle.addEventListener('click', () => {
+            profileDropdown.classList.toggle('hidden');
+        });
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!profileMenuToggle.contains(e.target) && !profileDropdown.contains(e.target)) {
+                profileDropdown.classList.add('hidden');
+            }
+        });
+
+        // Sign out functionality
+        signOutBtn.addEventListener('click', () => {
+            if (confirm('Are you sure you want to sign out?')) {
+                localStorage.removeItem('studentProfile');
+                window.location.href = 'landing_page.html';
+            }
+        });
+
+        // Settings and Help Center functionality
+        document.querySelector('a[href="#settings"]').addEventListener('click', (e) => {
+            e.preventDefault();
+            alert('Settings page coming soon!');
+        });
+
+        document.querySelector('a[href="#help"]').addEventListener('click', (e) => {
+            e.preventDefault();
+            alert('Help Center page coming soon!');
+        });
+
+        // Initialize user profile
+        loadUserProfile();
+
+        // Mouse tracking for background animations
+        let mouseX = 0;
+        let mouseY = 0;
+        let isMouseMoving = false;
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            isMouseMoving = true;
+        });
+
+        document.addEventListener('mouseleave', () => {
+            isMouseMoving = false;
+        });
+
+        // Animate mouse followers
+        function animateMouseFollowers() {
+            const followers = [
+                { element: document.getElementById('mouse-follower-1'), offsetX: 0, offsetY: 0, speed: 0.05 },
+                { element: document.getElementById('mouse-follower-2'), offsetX: 50, offsetY: 30, speed: 0.03 },
+                { element: document.getElementById('mouse-follower-3'), offsetX: -30, offsetY: -50, speed: 0.08 }
+            ];
+
+            followers.forEach(follower => {
+                if (follower.element && isMouseMoving) {
+                    const targetX = mouseX - follower.element.offsetWidth / 2 + follower.offsetX;
+                    const targetY = mouseY - follower.element.offsetHeight / 2 + follower.offsetY;
+
+                    const currentX = parseFloat(follower.element.style.left) || 0;
+                    const currentY = parseFloat(follower.element.style.top) || 0;
+
+                    const newX = currentX + (targetX - currentX) * follower.speed;
+                    const newY = currentY + (targetY - currentY) * follower.speed;
+
+                    follower.element.style.left = newX + 'px';
+                    follower.element.style.top = newY + 'px';
+                }
+            });
+
+            requestAnimationFrame(animateMouseFollowers);
+        }
+
+        // Start mouse follower animation
+        animateMouseFollowers();
+
+        // Add scroll-triggered animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationPlayState = 'running';
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for scroll animations
+        document.addEventListener('DOMContentLoaded', () => {
+            const animatedElements = document.querySelectorAll('.fade-in, .card-entrance');
+            animatedElements.forEach(el => {
+                observer.observe(el);
+            });
+        });
+
+        // Navigation handling (style only; allow normal navigation)
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function() {
+                // Remove active class from all nav items
+                document.querySelectorAll('.nav-item').forEach(nav => {
+                    nav.classList.remove('active', 'bg-primary/10', 'border', 'border-primary/20');
+                    nav.classList.add('text-zinc-600', 'dark:text-zinc-400');
+                });
+                // Add active class to clicked item
+                this.classList.add('active', 'bg-primary/10', 'border', 'border-primary/20');
+                this.classList.remove('text-zinc-600', 'dark:text-zinc-400');
+                this.classList.add('text-zinc-900', 'dark:text-zinc-100');
+            });
+        });
+
+        // Add click ripple effect to buttons
+        function createRipple(event) {
+            const button = event.currentTarget;
+            const circle = document.createElement('span');
+            const diameter = Math.max(button.clientWidth, button.clientHeight);
+            const radius = diameter / 2;
+
+            circle.style.width = circle.style.height = `${diameter}px`;
+            circle.style.left = `${event.clientX - button.offsetLeft - radius}px`;
+            circle.style.top = `${event.clientY - button.offsetTop - radius}px`;
+            circle.classList.add('ripple');
+
+            const ripple = button.getElementsByClassName('ripple')[0];
+            if (ripple) {
+                ripple.remove();
+            }
+
+            button.appendChild(circle);
+        }
+
+        // Add ripple effect to all buttons
+        document.addEventListener('DOMContentLoaded', () => {
+            const buttons = document.querySelectorAll('button, a');
+            buttons.forEach(button => {
+                button.addEventListener('click', createRipple);
+            });
+        });
+
+        // Add relative positioning to buttons for ripple effect
+        document.addEventListener('DOMContentLoaded', () => {
+            const buttons = document.querySelectorAll('button');
+            buttons.forEach(button => {
+                if (getComputedStyle(button).position === 'static') {
+                    button.style.position = 'relative';
+                    button.style.overflow = 'hidden';
+                }
+            });
+        });
+
+        // Add CSS for ripple effect
+        const rippleStyle = document.createElement('style');
+        rippleStyle.textContent = `
+      .ripple {
+        position: absolute;
+        border-radius: 50%;
+        background-color: rgba(255, 255, 255, 0.3);
+        transform: scale(0);
+        animation: ripple-animation 0.6s linear;
+        pointer-events: none;
+      }
+      
+      @keyframes ripple-animation {
+        to {
+          transform: scale(4);
+          opacity: 0;
+        }
+      }
+    `;
+        document.head.appendChild(rippleStyle);
+
+        // ================= AI Assistant Floating Action Button =================
+        // Create AI button and menu
+        (function initAIAssistant() {
+            const container = document.createElement('div');
+            container.id = 'ai-fab-container';
+            container.className = 'fixed bottom-6 right-6 z-[60]';
+
+            // FAB button
+            const fab = document.createElement('button');
+            fab.id = 'ai-fab-button';
+            fab.className = 'w-14 h-14 rounded-full bg-gradient-to-r from-primary to-acadx-light-purple text-white shadow-lg flex items-center justify-center hover:opacity-90 transition-all focus:outline-none focus:ring-2 focus:ring-primary/50';
+            fab.innerHTML = `
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3v3M12 18v3M21 12h-3M6 12H3M18.364 5.636l-2.121 2.121M7.757 16.243l-2.121 2.121M18.364 18.364l-2.121-2.121M7.757 7.757L5.636 5.636"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>`;
+
+            // Menu
+            const menu = document.createElement('div');
+            menu.id = 'ai-fab-menu';
+            menu.className = 'hidden absolute bottom-20 right-0 w-64 bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-xl shadow-2xl overflow-hidden';
+            menu.innerHTML = `
+                <div class="p-4 border-b border-zinc-200 dark:border-zinc-700">
+                    <p class="text-sm font-medium text-zinc-900 dark:text-zinc-100">AI Assistant</p>
+                    <p class="text-xs text-zinc-600 dark:text-zinc-400">What would you like help with?</p>
+                </div>
+                <div class="p-2 space-y-2">
+                    <button id="ai-find-internships" class="w-full flex items-center gap-3 p-3 rounded-lg text-left bg-zinc-50 dark:bg-zinc-800/60 hover:bg-zinc-100 dark:hover:bg-zinc-700 transition">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10v6M3 10l9-5 9 5-9 5-9-5z"></path><path d="M7 12v5a8 8 0 0010 0v-5"></path></svg>
+                        <span class="text-sm text-zinc-900 dark:text-zinc-100">Find internship recommendations</span>
+                    </button>
+                    <button id="ai-recommend-courses" class="w-full flex items-center gap-3 p-3 rounded-lg text-left bg-zinc-50 dark:bg-zinc-800/60 hover:bg-zinc-100 dark:hover:bg-zinc-700 transition">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 006.5 22h11a2.5 2.5 0 002.5-2.5V6a2 2 0 00-2-2H6a2 2 0 00-2 2v13.5z"></path><path d="M8 6h8"></path><path d="M8 10h8"></path><path d="M8 14h5"></path></svg>
+                        <span class="text-sm text-zinc-900 dark:text-zinc-100">Recommend courses</span>
+                    </button>
+                </div>`;
+
+            container.appendChild(menu);
+            container.appendChild(fab);
+            document.body.appendChild(container);
+
+            // Toggle menu
+            fab.addEventListener('click', () => {
+                menu.classList.toggle('hidden');
+            });
+            document.addEventListener('click', (e) => {
+                if (!container.contains(e.target)) {
+                    menu.classList.add('hidden');
+                }
+            });
+
+            // Actions
+            const goTo = (url) => {
+                window.location.href = url;
+            };
+            document.getElementById('ai-find-internships').addEventListener('click', () => {
+                goTo('internship_portal.html');
+            });
+            document.getElementById('ai-recommend-courses').addEventListener('click', () => {
+                goTo('learning_resources.html');
+            });
+        })();
+    </script>
+</body>
+
+</html>

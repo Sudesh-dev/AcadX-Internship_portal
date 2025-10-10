@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Company Setup - AcadX</title>
+    <link crossorigin="" href="https://fonts.gstatic.com/" rel="preconnect" />
+    <link as="style" href="https://fonts.googleapis.com/css2?display=swap&amp;family=Space+Grotesk:wght@400;500;700" onload="this.rel='stylesheet'" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=container-queries"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        'acadx-dark-blue': '#1a1b26',
+                        'acadx-purple': '#6c5cf6',
+                        'acadx-light-purple': '#a29bfe',
+                        'acadx-gradient-start': '#6c5cf6',
+                        'acadx-gradient-end': '#a29bfe',
+                        'card-background': '#2d2e3b',
+                        'card-border': '#4a4b5d',
+                        "primary": "#6c5cf6",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#1a1b26",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"]
+                    },
+                    backgroundImage: {
+                        'gradient-main': 'linear-gradient(135deg, #1a1b26, #2d2e3b)',
+                        'gradient-button': 'linear-gradient(90deg, #6c5cf6, #a29bfe)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .gradient-text { background: linear-gradient(-45deg, #6c5cf6, #a29bfe, #c084fc, #6c5cf6); background-size: 400% 400%; -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; animation: gradientShift 3s ease infinite; }
+        @keyframes gradientShift { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+        .theme-toggle { position: fixed; top: 20px; right: 20px; z-index: 1000; width: 48px; height: 48px; border-radius: 9999px; background: rgba(108,92,246,.12); border: 1px solid rgba(108,92,246,.25); backdrop-filter: blur(10px); display:flex; align-items:center; justify-content:center; }
+        .card-container { perspective: 1000px; }
+        .card { transition: transform 0.5s, box-shadow 0.5s; transform-style: preserve-3d; }
+        .fade-in { animation: fadeInUp 0.6s ease-out; }
+        .card-entrance { animation: cardEntrance 0.8s ease-out; }
+        .btn-animated { transition: all 0.3s ease; }
+        .btn-animated:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(108, 92, 246, 0.3); }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes cardEntrance { from { opacity: 0; transform: translateY(50px) scale(0.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-zinc-900 dark:text-zinc-100 min-h-screen">
+    <!-- Theme Toggle -->
+    <button id="theme-toggle" class="theme-toggle">
+        <svg id="sun-icon" class="w-5 h-5 text-zinc-100 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+        <svg id="moon-icon" class="w-5 h-5 text-zinc-100" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+    </button>
+
+    <!-- Header -->
+    <header class="border-b border-zinc-200/50 dark:border-zinc-800/50">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-primary/20 flex items-center justify-center">
+                    <svg class="w-5 h-5 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14l9-5-9-5-9 5 9 5z"></path><path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-5.998 12.078 12.078 0 01.665-6.479L12 14z"></path></svg>
+                </div>
+                <h1 class="text-xl font-bold"><span class="gradient-text">AcadX</span> • Company Setup</h1>
+            </div>
+            <nav class="flex items-center gap-2">
+                <a href="landing_page.html" class="text-sm text-zinc-600 dark:text-zinc-400 hover:text-primary">← Back to Home</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Progress Steps -->
+        <div class="mb-8">
+            <div class="flex items-center justify-center space-x-4">
+                <div class="flex items-center">
+                    <div class="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center text-sm font-bold">1</div>
+                    <span class="ml-2 text-sm font-medium">Company Profile</span>
+                </div>
+                <div class="w-12 h-0.5 bg-zinc-300 dark:bg-zinc-700"></div>
+                <div class="flex items-center">
+                    <div class="w-8 h-8 rounded-full bg-zinc-300 dark:bg-zinc-700 text-zinc-600 dark:text-zinc-400 flex items-center justify-center text-sm font-bold">2</div>
+                    <span class="ml-2 text-sm font-medium text-zinc-600 dark:text-zinc-400">Features</span>
+                </div>
+                <div class="w-12 h-0.5 bg-zinc-300 dark:bg-zinc-700"></div>
+                <div class="flex items-center">
+                    <div class="w-8 h-8 rounded-full bg-zinc-300 dark:bg-zinc-700 text-zinc-600 dark:text-zinc-400 flex items-center justify-center text-sm font-bold">3</div>
+                    <span class="ml-2 text-sm font-medium text-zinc-600 dark:text-zinc-400">Complete</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 1: Company Profile Setup -->
+        <section id="step-1" class="space-y-6">
+            <div class="text-center mb-8">
+                <h2 class="text-3xl font-bold mb-4">Welcome to AcadX</h2>
+                <p class="text-lg text-zinc-600 dark:text-zinc-400">Let's set up your company profile to get started</p>
+            </div>
+
+            <div class="bg-card-background border border-card-border rounded-xl p-6 max-w-2xl mx-auto">
+                <h3 class="text-xl font-semibold mb-6">Company Information</h3>
+                
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Company Name *</label>
+                        <input id="company-name" class="w-full px-4 py-3 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Enter your company name" required />
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Industry *</label>
+                            <select id="company-industry" class="w-full px-4 py-3 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 focus:ring-2 focus:ring-primary focus:border-transparent" required>
+                                <option value="">Select Industry</option>
+                                <option value="technology">Technology</option>
+                                <option value="finance">Finance</option>
+                                <option value="healthcare">Healthcare</option>
+                                <option value="education">Education</option>
+                                <option value="manufacturing">Manufacturing</option>
+                                <option value="retail">Retail</option>
+                                <option value="consulting">Consulting</option>
+                                <option value="startup">Startup</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Company Size *</label>
+                            <select id="company-size" class="w-full px-4 py-3 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 focus:ring-2 focus:ring-primary focus:border-transparent" required>
+                                <option value="">Select Size</option>
+                                <option value="1-10">1-10 employees</option>
+                                <option value="11-50">11-50 employees</option>
+                                <option value="51-200">51-200 employees</option>
+                                <option value="201-500">201-500 employees</option>
+                                <option value="500+">500+ employees</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Website</label>
+                        <input id="company-website" type="url" class="w-full px-4 py-3 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="https://yourcompany.com" />
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Location *</label>
+                        <input id="company-location" class="w-full px-4 py-3 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="City, State, Country" required />
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Company Description *</label>
+                        <textarea id="company-description" rows="4" class="w-full px-4 py-3 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Tell us about your company, mission, and values..." required></textarea>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Contact Person *</label>
+                            <input id="contact-person" class="w-full px-4 py-3 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="HR Manager Name" required />
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Contact Email *</label>
+                            <input id="contact-email" type="email" class="w-full px-4 py-3 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="hr@company.com" required />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-8 flex justify-end">
+                    <button id="next-to-features" class="px-6 py-3 bg-primary text-white rounded-lg font-medium hover:bg-primary/90 transition-colors btn-animated">
+                        Next: Select Features
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Step 2: Feature Selection -->
+        <section id="step-2" class="space-y-6 hidden">
+            <div class="text-center mb-8">
+                <h2 class="text-3xl font-bold mb-4">Choose Your Features</h2>
+                <p class="text-lg text-zinc-600 dark:text-zinc-400">Select the features you'd like to use on AcadX</p>
+            </div>
+
+            <div class="max-w-4xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- 4.1 Job Posting -->
+                    <div class="bg-card-background border border-card-border rounded-xl p-6 card-entrance">
+                        <div class="text-center mb-4">
+                            <div class="w-16 h-16 rounded-xl bg-primary/20 flex items-center justify-center mx-auto mb-4">
+                                <svg class="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2-2v2m8 0V6a2 2 0 012 2v6a2 2 0 01-2 2H6a2 2 0 01-2-2V8a2 2 0 012-2V6"></path>
+                                </svg>
+                            </div>
+                            <h3 class="text-xl font-semibold mb-2">4.1 Job Posting</h3>
+                            <p class="text-sm text-zinc-600 dark:text-zinc-400">Post internships and job openings</p>
+                        </div>
+                        
+                        <div class="space-y-3 mb-6">
+                            <div class="flex items-center gap-2 text-sm">
+                                <svg class="w-4 h-4 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                </svg>
+                                <span>Post detailed job descriptions</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-sm">
+                                <svg class="w-4 h-4 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                </svg>
+                                <span>Manage applications</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-sm">
+                                <svg class="w-4 h-4 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                </svg>
+                                <span>Set application deadlines</span>
+                            </div>
+                        </div>
+
+                        <label class="flex items-center gap-3 cursor-pointer">
+                            <input type="checkbox" id="feature-4-1" class="w-5 h-5 text-primary rounded focus:ring-primary" checked />
+                            <span class="font-medium">Enable Job Posting</span>
+                        </label>
+                    </div>
+
+                    <!-- 4.2 Faculty Interaction -->
+                    <div class="bg-card-background border border-card-border rounded-xl p-6 card-entrance">
+                        <div class="text-center mb-4">
+                            <div class="w-16 h-16 rounded-xl bg-green-500/20 flex items-center justify-center mx-auto mb-4">
+                                <svg class="w-8 h-8 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                                </svg>
+                            </div>
+                            <h3 class="text-xl font-semibold mb-2">4.2 Faculty Interaction</h3>
+                            <p class="text-sm text-zinc-600 dark:text-zinc-400">Connect with university faculty</p>
+                        </div>
+                        
+                        <div class="space-y-3 mb-6">
+                            <div class="flex items-center gap-2 text-sm">
+                                <svg class="w-4 h-4 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                </svg>
+                                <span>Discuss student skills</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-sm">
+                                <svg class="w-4 h-4 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                </svg>
+                                <span>Collaborate on curriculum</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-sm">
+                                <svg class="w-4 h-4 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                </svg>
+                                <span>Recruit top talent</span>
+                            </div>
+                        </div>
+
+                        <label class="flex items-center gap-3 cursor-pointer">
+                            <input type="checkbox" id="feature-4-2" class="w-5 h-5 text-green-500 rounded focus:ring-green-500" checked />
+                            <span class="font-medium">Enable Faculty Interaction</span>
+                        </label>
+                    </div>
+
+                    <!-- 4.3 Advanced Analytics -->
+                    <div class="bg-card-background border border-card-border rounded-xl p-6 card-entrance">
+                        <div class="text-center mb-4">
+                            <div class="w-16 h-16 rounded-xl bg-blue-500/20 flex items-center justify-center mx-auto mb-4">
+                                <svg class="w-8 h-8 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                                </svg>
+                            </div>
+                            <h3 class="text-xl font-semibold mb-2">4.3 Analytics & Insights</h3>
+                            <p class="text-sm text-zinc-600 dark:text-zinc-400">Track performance and engagement</p>
+                        </div>
+                        
+                        <div class="space-y-3 mb-6">
+                            <div class="flex items-center gap-2 text-sm">
+                                <svg class="w-4 h-4 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                </svg>
+                                <span>Application analytics</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-sm">
+                                <svg class="w-4 h-4 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                </svg>
+                                <span>Student engagement metrics</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-sm">
+                                <svg class="w-4 h-4 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                </svg>
+                                <span>ROI tracking</span>
+                            </div>
+                        </div>
+
+                        <label class="flex items-center gap-3 cursor-pointer">
+                            <input type="checkbox" id="feature-4-3" class="w-5 h-5 text-blue-500 rounded focus:ring-blue-500" />
+                            <span class="font-medium">Enable Analytics</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="mt-8 flex justify-between">
+                    <button id="back-to-profile" class="px-6 py-3 bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 rounded-lg font-medium hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors">
+                        Back
+                    </button>
+                    <button id="complete-setup" class="px-6 py-3 bg-primary text-white rounded-lg font-medium hover:bg-primary/90 transition-colors btn-animated">
+                        Complete Setup
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Step 3: Completion -->
+        <section id="step-3" class="space-y-6 hidden">
+            <div class="text-center">
+                <div class="w-20 h-20 rounded-full bg-green-100 dark:bg-green-900/30 flex items-center justify-center mx-auto mb-6">
+                    <svg class="w-10 h-10 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                </div>
+                <h2 class="text-3xl font-bold mb-4">Setup Complete!</h2>
+                <p class="text-lg text-zinc-600 dark:text-zinc-400 mb-8">Your company profile has been created successfully</p>
+                
+                <div class="bg-card-background border border-card-border rounded-xl p-6 max-w-2xl mx-auto mb-8">
+                    <h3 class="text-xl font-semibold mb-4">What's Next?</h3>
+                    <div class="space-y-3 text-left">
+                        <div class="flex items-center gap-3">
+                            <div class="w-6 h-6 rounded-full bg-primary text-white flex items-center justify-center text-sm font-bold">1</div>
+                            <span>Start posting job opportunities</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-6 h-6 rounded-full bg-primary text-white flex items-center justify-center text-sm font-bold">2</div>
+                            <span>Connect with faculty members</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-6 h-6 rounded-full bg-primary text-white flex items-center justify-center text-sm font-bold">3</div>
+                            <span>Review applications and hire talent</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button id="go-to-portal" class="px-8 py-3 bg-primary text-white rounded-lg font-medium hover:bg-primary/90 transition-colors btn-animated">
+                        Go to Industry Portal
+                    </button>
+                    <button id="view-profile" class="px-8 py-3 bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 rounded-lg font-medium hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors">
+                        View Company Profile
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Theme toggle
+        const themeToggle = document.getElementById('theme-toggle');
+        const sunIcon = document.getElementById('sun-icon');
+        const moonIcon = document.getElementById('moon-icon');
+        const html = document.documentElement;
+        const currentTheme = localStorage.getItem('theme') || 'dark';
+        function setTheme(theme){ if(theme==='light'){ html.classList.remove('dark'); html.classList.add('light'); sunIcon.classList.remove('hidden'); moonIcon.classList.add('hidden'); } else { html.classList.remove('light'); html.classList.add('dark'); sunIcon.classList.add('hidden'); moonIcon.classList.remove('hidden'); } localStorage.setItem('theme', theme); }
+        setTheme(currentTheme);
+        themeToggle.addEventListener('click',()=>{ setTheme(html.classList.contains('dark')?'light':'dark'); });
+
+        // Step navigation
+        let currentStep = 1;
+        const steps = ['step-1', 'step-2', 'step-3'];
+
+        function showStep(step) {
+            steps.forEach((s, index) => {
+                const element = document.getElementById(s);
+                if (index + 1 === step) {
+                    element.classList.remove('hidden');
+                } else {
+                    element.classList.add('hidden');
+                }
+            });
+            
+            // Update progress indicators
+            document.querySelectorAll('.flex.items-center').forEach((item, index) => {
+                const circle = item.querySelector('div');
+                const text = item.querySelector('span');
+                if (index + 1 <= step) {
+                    circle.classList.remove('bg-zinc-300', 'dark:bg-zinc-700', 'text-zinc-600', 'dark:text-zinc-400');
+                    circle.classList.add('bg-primary', 'text-white');
+                    if (text) {
+                        text.classList.remove('text-zinc-600', 'dark:text-zinc-400');
+                        text.classList.add('text-zinc-900', 'dark:text-zinc-100');
+                    }
+                } else {
+                    circle.classList.remove('bg-primary', 'text-white');
+                    circle.classList.add('bg-zinc-300', 'dark:bg-zinc-700', 'text-zinc-600', 'dark:text-zinc-400');
+                    if (text) {
+                        text.classList.remove('text-zinc-900', 'dark:text-zinc-100');
+                        text.classList.add('text-zinc-600', 'dark:text-zinc-400');
+                    }
+                }
+            });
+        }
+
+        // Form validation
+        function validateStep1() {
+            const required = ['company-name', 'company-industry', 'company-size', 'company-location', 'company-description', 'contact-person', 'contact-email'];
+            let isValid = true;
+            
+            required.forEach(id => {
+                const field = document.getElementById(id);
+                if (!field.value.trim()) {
+                    field.classList.add('border-red-500');
+                    isValid = false;
+                } else {
+                    field.classList.remove('border-red-500');
+                }
+            });
+            
+            return isValid;
+        }
+
+        // Event listeners
+        document.getElementById('next-to-features').addEventListener('click', () => {
+            if (validateStep1()) {
+                // Save company profile
+                const profile = {
+                    name: document.getElementById('company-name').value,
+                    industry: document.getElementById('company-industry').value,
+                    size: document.getElementById('company-size').value,
+                    website: document.getElementById('company-website').value,
+                    location: document.getElementById('company-location').value,
+                    description: document.getElementById('company-description').value,
+                    contact: document.getElementById('contact-person').value,
+                    email: document.getElementById('contact-email').value
+                };
+                localStorage.setItem('companyProfile', JSON.stringify(profile));
+                
+                currentStep = 2;
+                showStep(currentStep);
+            } else {
+                alert('Please fill in all required fields');
+            }
+        });
+
+        document.getElementById('back-to-profile').addEventListener('click', () => {
+            currentStep = 1;
+            showStep(currentStep);
+        });
+
+        document.getElementById('complete-setup').addEventListener('click', () => {
+            // Save selected features
+            const features = {
+                jobPosting: document.getElementById('feature-4-1').checked,
+                facultyInteraction: document.getElementById('feature-4-2').checked,
+                analytics: document.getElementById('feature-4-3').checked
+            };
+            localStorage.setItem('companyFeatures', JSON.stringify(features));
+            
+            currentStep = 3;
+            showStep(currentStep);
+        });
+
+        document.getElementById('go-to-portal').addEventListener('click', () => {
+            window.location.href = 'industry/index.html';
+        });
+
+        document.getElementById('view-profile').addEventListener('click', () => {
+            alert('Company Profile:\n\n' + JSON.stringify(JSON.parse(localStorage.getItem('companyProfile') || '{}'), null, 2));
+        });
+
+        // Initialize
+        showStep(currentStep);
+    </script>
+</body>
+</html>

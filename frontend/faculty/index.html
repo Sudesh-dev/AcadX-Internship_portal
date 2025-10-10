@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Faculty Portal - AcadX</title>
+	<link crossorigin="" href="https://fonts.gstatic.com/" rel="preconnect" />
+	<link as="style" href="https://fonts.googleapis.com/css2?display=swap&amp;family=Space+Grotesk:wght@400;500;700" onload="this.rel='stylesheet'" rel="stylesheet" />
+	<script src="https://cdn.tailwindcss.com?plugins=container-queries"></script>
+	<script>
+		tailwind.config = {
+			darkMode: "class",
+			theme: {
+				extend: {
+					colors: {
+						'acadx-dark-blue': '#1a1b26',
+						'acadx-purple': '#6c5cf6',
+						'acadx-light-purple': '#a29bfe',
+						'card-background': '#2d2e3b',
+						'card-border': '#4a4b5d',
+						"primary": "#6c5cf6",
+						"background-light": "#f6f7f8",
+						"background-dark": "#1a1b26",
+					},
+					fontFamily: {
+						"display": ["Space Grotesk", "sans-serif"]
+					}
+				}
+			}
+		}
+	</script>
+	<style>
+		.gradient-text { background: linear-gradient(-45deg, #6c5cf6, #a29bfe, #c084fc, #6c5cf6); background-size: 400% 400%; -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; animation: gradientShift 3s ease infinite; }
+		@keyframes gradientShift { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+		.theme-toggle { position: fixed; top: 20px; right: 20px; z-index: 1000; width: 48px; height: 48px; border-radius: 9999px; background: rgba(108,92,246,.12); border: 1px solid rgba(108,92,246,.25); backdrop-filter: blur(10px); display:flex; align-items:center; justify-content:center; }
+	</style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-zinc-900 dark:text-zinc-100">
+	<!-- Theme Toggle -->
+	<button id="theme-toggle" class="theme-toggle">
+		<svg id="sun-icon" class="w-5 h-5 text-zinc-100 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+		<svg id="moon-icon" class="w-5 h-5 text-zinc-100" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+	</button>
+
+	<header class="border-b border-zinc-200/50 dark:border-zinc-800/50">
+		<div class="container mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
+			<div class="flex items-center gap-3">
+				<div class="w-9 h-9 rounded-xl bg-primary/20 flex items-center justify-center">
+					<svg class="w-5 h-5 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14l9-5-9-5-9 5 9 5z"></path><path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-5.998 12.078 12.078 0 01.665-6.479L12 14z"></path></svg>
+				</div>
+				<h1 class="text-xl font-bold"><span class="gradient-text">AcadX</span> • Faculty Portal</h1>
+			</div>
+			<nav class="flex items-center gap-2">
+				<a href="../student_dashboard.html" class="text-sm text-zinc-600 dark:text-zinc-400 hover:text-primary">← Back to Dashboard</a>
+			</nav>
+		</div>
+	</header>
+
+	<main class="container mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+		<!-- Tabs -->
+		<div class="flex flex-wrap gap-2">
+			<button data-tab="students" class="tab-btn px-4 py-2 rounded-lg bg-primary text-white text-sm">3.1 Student Management</button>
+			<button data-tab="industry" class="tab-btn px-4 py-2 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-sm">3.2 Industry Connection</button>
+			<button data-tab="matching" class="tab-btn px-4 py-2 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-sm">3.3 Skill Matching</button>
+		</div>
+
+		<!-- 3.1 Student Management -->
+		<section id="tab-students" class="space-y-6">
+			<div class="bg-card-background border border-card-border rounded-xl p-6">
+				<div class="flex flex-col md:flex-row md:items-center gap-4 justify-between">
+					<div>
+						<h2 class="text-xl font-bold">Student Management</h2>
+						<p class="text-sm text-zinc-600 dark:text-zinc-400">View, sort, filter and provide feedback.</p>
+					</div>
+					<div class="flex flex-col sm:flex-row gap-3">
+						<div class="relative">
+							<input id="student-search" placeholder="Search name, skill..." class="w-64 px-3 py-2 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900" />
+							<span class="absolute right-3 top-2.5 text-zinc-400">⌕</span>
+						</div>
+						<select id="student-sort" class="px-3 py-2 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900">
+							<option value="progress">Sort: Progress</option>
+							<option value="gpa">Sort: GPA</option>
+							<option value="name">Sort: Name</option>
+						</select>
+					</div>
+				</div>
+
+				<div class="mt-4 overflow-x-auto">
+					<table class="min-w-full text-sm">
+						<thead class="text-left text-zinc-600 dark:text-zinc-400">
+							<tr>
+								<th class="py-3 pr-4">Student</th>
+								<th class="py-3 pr-4">Major</th>
+								<th class="py-3 pr-4">Skills</th>
+								<th class="py-3 pr-4">Progress</th>
+								<th class="py-3 pr-4">GPA</th>
+								<th class="py-3">Actions</th>
+							</tr>
+						</thead>
+						<tbody id="students-tbody" class="divide-y divide-zinc-200/50 dark:divide-zinc-800/50"></tbody>
+					</table>
+				</div>
+			</div>
+		</section>
+
+		<!-- 3.2 Industry Connection -->
+		<section id="tab-industry" class="space-y-6 hidden">
+			<div class="bg-card-background border border-card-border rounded-xl p-6">
+				<h2 class="text-xl font-bold mb-1">Industry Connection</h2>
+				<p class="text-sm text-zinc-600 dark:text-zinc-400 mb-4">Bring opportunities, collaborate and grow partnerships.</p>
+				<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+					<!-- Add Opportunity -->
+					<div class="space-y-3">
+						<h3 class="font-semibold">Post Internship (Invite)</h3>
+						<input id="opp-title" class="w-full px-3 py-2 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900" placeholder="Role title e.g. Frontend Intern" />
+						<input id="opp-company" class="w-full px-3 py-2 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900" placeholder="Company" />
+						<input id="opp-skills" class="w-full px-3 py-2 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900" placeholder="Skills (comma separated)" />
+						<button id="add-opp" class="px-4 py-2 rounded-lg bg-primary text-white">Generate Partner Invite</button>
+						<p id="invite-link" class="text-xs text-zinc-600 dark:text-zinc-400"></p>
+					</div>
+					<!-- Partners -->
+					<div class="space-y-3">
+						<h3 class="font-semibold">Partners</h3>
+						<ul id="partners-list" class="space-y-2"></ul>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- 3.3 Skill Matching -->
+		<section id="tab-matching" class="space-y-6 hidden">
+			<div class="bg-card-background border border-card-border rounded-xl p-6">
+				<h2 class="text-xl font-bold mb-1">Skill Matching</h2>
+				<p class="text-sm text-zinc-600 dark:text-zinc-400 mb-4">Manual and AI-assisted matching between students and internships.</p>
+				<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+					<div class="space-y-2">
+						<h3 class="font-semibold">Students</h3>
+						<select id="match-student" class="w-full px-3 py-2 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900"></select>
+					</div>
+					<div class="space-y-2">
+						<h3 class="font-semibold">Internships</h3>
+						<select id="match-internship" class="w-full px-3 py-2 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900"></select>
+					</div>
+					<div class="space-y-2">
+						<h3 class="font-semibold">Actions</h3>
+						<button id="manual-match" class="w-full px-4 py-2 rounded-lg bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700">Create Manual Match</button>
+						<button id="ai-match" class="w-full px-4 py-2 rounded-lg bg-primary text-white">AI Suggest Match</button>
+					</div>
+				</div>
+				<div id="match-result" class="mt-4 text-sm"></div>
+			</div>
+		</section>
+	</main>
+
+	<!-- Feedback Modal -->
+	<div id="feedback-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center">
+		<div class="absolute inset-0 bg-black/50"></div>
+		<div class="relative w-full max-w-md bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 rounded-xl p-6">
+			<h3 class="text-lg font-semibold mb-2">Provide Feedback</h3>
+			<p id="feedback-student" class="text-sm text-zinc-600 dark:text-zinc-400 mb-4"></p>
+			<textarea id="feedback-text" rows="4" class="w-full rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 p-3 mb-3" placeholder="Write feedback and guidance..."></textarea>
+			<div class="flex items-center justify-end gap-2">
+				<button id="close-feedback" class="px-4 py-2 rounded-lg bg-zinc-100 dark:bg-zinc-800">Cancel</button>
+				<button id="save-feedback" class="px-4 py-2 rounded-lg bg-primary text-white">Save</button>
+			</div>
+		</div>
+	</div>
+
+	<script>
+		// Theme toggle
+		const themeToggle = document.getElementById('theme-toggle');
+		const sunIcon = document.getElementById('sun-icon');
+		const moonIcon = document.getElementById('moon-icon');
+		const html = document.documentElement;
+		const currentTheme = localStorage.getItem('theme') || 'dark';
+		function setTheme(theme){ if(theme==='light'){ html.classList.remove('dark'); html.classList.add('light'); sunIcon.classList.remove('hidden'); moonIcon.classList.add('hidden'); } else { html.classList.remove('light'); html.classList.add('dark'); sunIcon.classList.add('hidden'); moonIcon.classList.remove('hidden'); } localStorage.setItem('theme', theme); }
+		setTheme(currentTheme);
+		themeToggle.addEventListener('click',()=>{ setTheme(html.classList.contains('dark')?'light':'dark'); });
+
+		// Sample data
+		const students = [
+			{ id:1, name:'Aarav Kumar', major:'Computer Science', skills:['JavaScript','React','DSA'], progress:82, gpa:3.7 },
+			{ id:2, name:'Priya Sharma', major:'Data Science', skills:['Python','ML','Pandas'], progress:68, gpa:3.9 },
+			{ id:3, name:'Ravi Verma', major:'Information Technology', skills:['Java','Spring','SQL'], progress:74, gpa:3.5 },
+			{ id:4, name:'Neha Gupta', major:'ECE', skills:['C++','Embedded','Matlab'], progress:55, gpa:3.6 }
+		];
+		const internships = [
+			{ id:101, title:'Frontend Intern', company:'InnovateTech', skills:['JavaScript','React','HTML','CSS'] },
+			{ id:102, title:'Data Analyst Intern', company:'DataCorp', skills:['Python','Pandas','SQL'] },
+			{ id:103, title:'Backend Intern', company:'CloudNine', skills:['Java','SQL','APIs'] }
+		];
+		const partners = [ 'InnovateTech', 'DataCorp', 'CloudNine Labs' ];
+
+		// Tabs
+		document.querySelectorAll('.tab-btn').forEach(btn=>{
+			btn.addEventListener('click',()=>{
+				document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('bg-primary','text-white'));
+				document.querySelectorAll('.tab-btn').forEach(b=>b.classList.add('bg-zinc-100','dark:bg-zinc-800'));
+				btn.classList.remove('bg-zinc-100','dark:bg-zinc-800');
+				btn.classList.add('bg-primary','text-white');
+				const tab = btn.dataset.tab;
+				document.getElementById('tab-students').classList.toggle('hidden', tab!=='students');
+				document.getElementById('tab-industry').classList.toggle('hidden', tab!=='industry');
+				document.getElementById('tab-matching').classList.toggle('hidden', tab!=='matching');
+			});
+		});
+
+		// Render students
+		function renderStudents(list){
+			const tbody = document.getElementById('students-tbody');
+			tbody.innerHTML = list.map(s=>`
+				<tr>
+					<td class="py-3 pr-4">
+						<div class="font-medium">${s.name}</div>
+						<div class="text-xs text-zinc-500">#${s.id}</div>
+					</td>
+					<td class="py-3 pr-4">${s.major}</td>
+					<td class="py-3 pr-4">
+						<div class="flex flex-wrap gap-1">
+							${s.skills.map(sk=>`<span class="px-2 py-0.5 text-xs rounded-full bg-zinc-100 dark:bg-zinc-800">${sk}</span>`).join('')}
+						</div>
+					</td>
+					<td class="py-3 pr-4">
+						<div class="w-40 h-2 bg-zinc-200 dark:bg-zinc-700 rounded-full"><div class="h-2 bg-primary rounded-full" style="width:${s.progress}%"></div></div>
+					</td>
+					<td class="py-3 pr-4">${s.gpa.toFixed(2)}</td>
+					<td class="py-3">
+						<button data-view="${s.id}" class="px-3 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-800 mr-2">View</button>
+						<button data-feedback="${s.id}" class="px-3 py-1 rounded-lg bg-primary text-white">Feedback</button>
+					</td>
+				</tr>
+			`).join('');
+			bindFeedbackButtons();
+		}
+
+		function bindFeedbackButtons(){
+			document.querySelectorAll('[data-feedback]').forEach(btn=>{
+				btn.addEventListener('click',()=>{
+					const id = Number(btn.dataset.feedback);
+					const s = students.find(x=>x.id===id);
+					document.getElementById('feedback-student').textContent = `${s.name} • ${s.major}`;
+					document.getElementById('feedback-text').value = localStorage.getItem(`feedback_${id}`) || '';
+					document.getElementById('feedback-modal').classList.remove('hidden');
+				});
+			});
+		}
+		document.getElementById('close-feedback').addEventListener('click',()=>document.getElementById('feedback-modal').classList.add('hidden'));
+		document.getElementById('save-feedback').addEventListener('click',()=>{
+			const name = document.getElementById('feedback-student').textContent;
+			const id = students.find(s=>`${s.name} • ${s.major}`===name)?.id;
+			const text = document.getElementById('feedback-text').value.trim();
+			if(id){ localStorage.setItem(`feedback_${id}`, text); }
+			document.getElementById('feedback-modal').classList.add('hidden');
+		});
+
+		// Filters and sorting
+		document.getElementById('student-search').addEventListener('input', onFilterSort);
+		document.getElementById('student-sort').addEventListener('change', onFilterSort);
+		function onFilterSort(){
+			const q = document.getElementById('student-search').value.toLowerCase();
+			const sort = document.getElementById('student-sort').value;
+			let list = students.filter(s=> s.name.toLowerCase().includes(q) || s.skills.join(',').toLowerCase().includes(q) || s.major.toLowerCase().includes(q));
+			if(sort==='gpa') list.sort((a,b)=>b.gpa-a.gpa);
+			else if(sort==='name') list.sort((a,b)=>a.name.localeCompare(b.name));
+			else list.sort((a,b)=>b.progress-a.progress);
+			renderStudents(list);
+		}
+
+		// Industry partners
+		function renderPartners(){
+			document.getElementById('partners-list').innerHTML = partners.map(p=>`<li class="p-3 rounded-lg border border-zinc-200 dark:border-zinc-700 flex items-center justify-between"><span>${p}</span><button class="px-3 py-1 text-xs rounded-lg bg-zinc-100 dark:bg-zinc-800">Message</button></li>`).join('');
+		}
+		document.getElementById('add-opp').addEventListener('click',()=>{
+			const title = document.getElementById('opp-title').value.trim();
+			const company = document.getElementById('opp-company').value.trim();
+			const skills = document.getElementById('opp-skills').value.trim();
+			if(!title||!company) { alert('Please enter title and company'); return; }
+			document.getElementById('invite-link').textContent = `Invite generated: https://acadx.partners/invite?company=${encodeURIComponent(company)}&role=${encodeURIComponent(title)}&skills=${encodeURIComponent(skills)}`;
+			if(company && !partners.includes(company)) { partners.push(company); renderPartners(); }
+		});
+
+		// Matching
+		function initMatching(){
+			const sSel = document.getElementById('match-student');
+			const iSel = document.getElementById('match-internship');
+			sSel.innerHTML = students.map(s=>`<option value="${s.id}">${s.name} • ${s.major}</option>`).join('');
+			iSel.innerHTML = internships.map(i=>`<option value="${i.id}">${i.title} @ ${i.company}</option>`).join('');
+			document.getElementById('manual-match').addEventListener('click',()=>{
+				const s = students.find(x=>x.id===Number(sSel.value));
+				const i = internships.find(x=>x.id===Number(iSel.value));
+				document.getElementById('match-result').innerHTML = `<div class="p-3 rounded-lg bg-zinc-100 dark:bg-zinc-800">Manual Match: <strong>${s.name}</strong> → <strong>${i.title}</strong> @ ${i.company}</div>`;
+			});
+			document.getElementById('ai-match').addEventListener('click',()=>{
+				const s = students.find(x=>x.id===Number(sSel.value));
+				// Simple AI score: Jaccard similarity on skills
+				let best = null; let bestScore = -1;
+				for(const job of internships){
+					const a = new Set(s.skills.map(x=>x.toLowerCase()));
+					const b = new Set(job.skills.map(x=>x.toLowerCase()));
+					const inter = [...a].filter(x=>b.has(x)).length;
+					const uni = new Set([...a,...b]).size;
+					const score = Math.round((inter/uni)*100);
+					if(score>bestScore){ bestScore=score; best=job; }
+				}
+				document.getElementById('match-result').innerHTML = `<div class="p-3 rounded-lg border border-zinc-200 dark:border-zinc-700"><div class="font-medium mb-1">AI Suggestion</div><div><strong>${s.name}</strong> → <strong>${best.title}</strong> @ ${best.company} • <span class="text-primary">Match ${bestScore}%</span></div><div class="mt-2 text-xs text-zinc-600 dark:text-zinc-400">Reason: Skills overlap ${bestScore}% (${s.skills.join(', ')}) vs (${best.skills.join(', ')})</div></div>`;
+				// also select suggested job
+				iSel.value = best.id;
+			});
+		}
+
+		// Init
+		renderStudents(students);
+		renderPartners();
+		initMatching();
+	</script>
+</body>
+</html>
